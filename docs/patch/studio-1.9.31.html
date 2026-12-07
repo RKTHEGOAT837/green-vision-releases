@@ -16118,7 +16118,7 @@ GV.field = (() => {
       const port = await navigator.serial.requestPort({});
       await port.open({ baudRate: 115200 });
       F.port = port; F.connected = true; F.writer = port.writable.getWriter();
-      readLoop(port);
+      F.loop = readLoop(port);
       await send({ cmd: "time", ms: Date.now() });
       const l = kitLoc();
       if (l) await send({ cmd: "loc", lat: l.lat, lon: l.lon });
@@ -16158,9 +16158,14 @@ GV.field = (() => {
   async function disconnect() {
     F.connected = false; F.replay = null;
     try { if (F.reader) await F.reader.cancel(); } catch (e) {}
+    // Let the read loop let go of the port before closing it: closing a port
+    // whose reader is still locked fails, and the port stays open (the
+    // flasher then cannot open it).
+    try { if (F.loop) await Promise.race([F.loop, new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
+    try { if (F.reader) F.reader.releaseLock(); } catch (e) {}
     try { if (F.writer) F.writer.releaseLock(); } catch (e) {}
     try { if (F.port) await F.port.close(); } catch (e) {}
-    F.port = F.reader = F.writer = null; F.hub = null;
+    F.port = F.reader = F.writer = F.loop = null; F.hub = null;
     repaintSoon();
   }
 
@@ -17080,6 +17085,8 @@ GV.field = (() => {
       let port;
       try { port = await navigator.serial.requestPort({ filters }); }
       catch (e) { throw new Error(e && e.name === "NotFoundError" ? "No " + m.chip + " board found on USB. Check the cable carries data, and for the C3 try the BOOT + RESET steps." : (e.message || e)); }
+      // Still open from this page (an older connection that did not close): close it first.
+      if (port.readable || port.writable) { line("closing an earlier connection to this board"); try { await port.close(); } catch (e) {} }
       const E = window.esptoolJs;
       transport = new E.Transport(port, false); FL.transport = transport;
       const terminal = { clean() {}, writeLine: t => line(t), write: t => { log.hidden = false; log.textContent += t; } };
