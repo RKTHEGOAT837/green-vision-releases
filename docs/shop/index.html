@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Green Vision field kit — shop</title>
+<meta name="description" content="Order the Green Vision field kit or single modules: Hub, Field Node, Sapling Tags and Penetrometer. Soil, dust, heat stress and compaction measured on site, straight into the Green Vision app.">
+<link rel="icon" href="../green-vision-mark-128.png">
+<!--
+  The field-kit shop. It takes NO payment: an order is the customer's
+  contact details and what they want, sent to the API's /shop/order route,
+  which emails the support inbox so the team can follow up. There is no
+  field for card or bank details anywhere on this page.
+
+  Every figure below comes from the kit's design files
+  (GreenVision Techfest/3d_design/kit: KIT_DIMENSIONS.md, PRINT_GUIDE.md,
+  make_circuits.py) and the field-kit firmware README. There are no prices
+  yet, so every product says "Price on request".
+
+  The pictures are rendered from the module assembly STLs (three.js r128,
+  offscreen), the same geometry that was fit-checked for printing.
+
+  Add ?test=1 to the URL to mark an order as a TEST in the email.
+-->
+<style>
+:root{--bg:#f2f5f3;--card:#fff;--ink:#0f2a22;--soft:#5c7168;--line:#dfe6e1;
+      --brand:#0e9f6e;--brand2:#0c8a5f;--tint:#e7f4ee;--warn:#8a6d1f;--warnbg:#fdf6e3;--err:#b3261e;--errbg:#fdecea;}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1512;--card:#121c19;--ink:#e8f2ee;
+      --soft:#9fb3aa;--line:#22322c;--tint:#14271f;--warnbg:#2a2412;--warn:#e3c46a;--err:#ffb4ab;--errbg:#3a1714;}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.65 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;}
+a{color:var(--brand)}
+.w{max-width:1080px;margin:0 auto;padding:0 16px;}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+header.top .w{display:flex;align-items:center;gap:12px;height:64px;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);}
+.brand img{width:36px;height:36px;border-radius:10px;display:block}
+.brand b{font-size:16px;letter-spacing:-.2px}
+.brand small{display:block;font-size:10px;font-weight:700;color:var(--soft);letter-spacing:.13em}
+nav.links{margin-left:auto;display:flex;gap:14px;align-items:center;font-size:13.5px}
+nav.links a{text-decoration:none;color:var(--soft)} nav.links a:hover{color:var(--ink)}
+.cartbtn{background:var(--brand);color:#fff!important;padding:8px 14px;border-radius:10px;font-weight:700}
+.cartbtn span{background:#fff;color:var(--brand);border-radius:999px;padding:0 7px;margin-left:6px;font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;margin:28px 0 18px;padding:28px;}
+.hero h1{font-size:30px;line-height:1.2;margin:0 0 12px;letter-spacing:-.4px}
+.hero p{margin:0 0 12px;color:var(--soft)}
+.hero img{width:100%;border-radius:14px;display:block}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--brand);margin-bottom:8px}
+.pill{display:inline-block;font-size:12px;font-weight:700;background:var(--tint);color:var(--brand);border-radius:999px;padding:3px 10px;margin:0 6px 6px 0}
+.note{background:var(--warnbg);border:1px solid rgba(190,160,60,.35);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--ink)}
+.note b{color:var(--warn)}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}
+.flow .card{padding:16px 18px}
+.flow h3{margin:0 0 4px;font-size:14px}.flow p{margin:0;font-size:13.5px;color:var(--soft)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 12px}
+.tabs a{text-decoration:none;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px}
+.tabs a:hover{border-color:var(--brand)}
+section.prod{display:grid;grid-template-columns:1fr 1.08fr;gap:26px;padding:26px;margin:0 0 18px;scroll-margin-top:80px}
+.gal .main{width:100%;aspect-ratio:16/11;object-fit:cover;border-radius:14px;display:block;background:#eef2ef;cursor:zoom-in}
+.thumbs{display:flex;gap:8px;margin-top:8px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:10px;background:none;cursor:pointer;width:88px}
+.thumbs button.on{border-color:var(--brand)}
+.thumbs img{width:100%;aspect-ratio:16/11;object-fit:cover;border-radius:8px;display:block}
+.cap{font-size:12px;color:var(--soft);margin-top:8px}
+.prod h2{font-size:23px;margin:0 0 4px;letter-spacing:-.3px}
+.prod .tag{color:var(--soft);margin:0 0 12px}
+.prod h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:18px 0 6px}
+.prod p{margin:0 0 10px}
+.prod ul{margin:0;padding-left:20px} .prod li{margin-bottom:5px}
+.buy{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 4px;padding:12px 14px;border-radius:12px;background:var(--tint)}
+.price{font-weight:800;font-size:15px}
+.price small{display:block;font-weight:500;font-size:12px;color:var(--soft)}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-left:auto}
+.qty button{width:34px;height:36px;border:0;background:none;font-size:18px;color:var(--ink);cursor:pointer}
+.qty input[type=text]{width:44px;height:36px;padding:0;border:0;border-radius:0;text-align:center;font:inherit;font-weight:700;background:none;color:var(--ink)}
+.qty input[type=text]:focus{outline:none}
+.add{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.add:hover{background:var(--brand2)}
+.added{font-size:13px;color:var(--brand);font-weight:700;min-width:70px}
+.specs{width:100%;border-collapse:collapse;font-size:13.5px}
+.specs td{padding:5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.specs td:first-child{color:var(--soft);width:38%;padding-right:10px}
+#order{padding:26px;margin:26px 0 18px;scroll-margin-top:80px}
+#order h2{margin:0 0 6px;font-size:23px}
+.lines{margin:14px 0 18px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.line{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:0}
+.line img{width:64px;border-radius:8px}
+.line .nm{flex:1;font-weight:600}.line .nm small{display:block;font-weight:400;color:var(--soft)}
+.rm{border:0;background:none;color:var(--soft);cursor:pointer;font:inherit;font-size:13px;text-decoration:underline}
+.empty{padding:16px;color:var(--soft);font-size:14px}
+form .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+label small{font-weight:400;color:var(--soft)}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;
+  background:var(--bg);color:var(--ink);font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:0;border-color:transparent}
+textarea{min-height:84px;resize:vertical}
+.full{grid-column:1/-1}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.submit{width:100%;margin-top:16px;padding:15px;font-size:15.5px}
+.submit[disabled]{opacity:.6;cursor:wait}
+.msg{margin-top:12px;border-radius:12px;padding:12px 14px;font-size:14px;display:none}
+.msg.err{display:block;background:var(--errbg);color:var(--err)}
+.done{text-align:center;padding:10px 0}
+.done h3{font-size:20px;margin:6px 0}
+.testbar{background:var(--warnbg);color:var(--warn);text-align:center;font-weight:700;font-size:13px;padding:6px}
+.foot{font-size:12.5px;color:var(--soft);margin:24px 0 48px}
+.foot h3{font-size:13px;color:var(--ink);margin:0 0 6px}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;z-index:20;cursor:zoom-out;padding:20px}
+.zoom img{max-width:100%;max-height:100%;border-radius:12px}
+@media(max-width:860px){.hero,section.prod{grid-template-columns:1fr}.flow{grid-template-columns:1fr}
+  form .grid{grid-template-columns:1fr}.hero h1{font-size:25px} nav.links a.hide-s{display:none}}
+</style></head><body>
+
+<div class="testbar" id="testbar" hidden>TEST MODE — orders placed from this page are marked TEST in the email</div>
+<header class="top"><div class="w">
+  <a class="brand" href="../"><img src="../green-vision-mark-128.png" alt=""><div><b>Green Vision</b><small>FIELD KIT SHOP</small></div></a>
+  <nav class="links">
+    <a class="hide-s" href="#kit">Kit</a><a class="hide-s" href="#hub">Hub</a><a class="hide-s" href="#node">Field Node</a>
+    <a class="hide-s" href="#tags">Sapling Tags</a><a class="hide-s" href="#pen">Penetrometer</a>
+    <a class="cartbtn" href="#order">Your order<span id="cartN">0</span></a>
+  </nav>
+</div></header>
+
+<main class="w">
+
+<div class="card hero">
+  <div>
+    <div class="eyebrow">GREEN VISION FIELD KIT</div>
+    <h1>Measure the ground before you plant, and watch every sapling after.</h1>
+    <p>Green Vision plans where trees should go from maps and satellite images. The field kit adds what only the site
+      itself can tell you: how wet and how hard the soil really is, how much dust the road throws up, and how much heat
+      stress there is at midday. Its readings go straight into the Green Vision app, onto the map, into the area report
+      and into the cost.</p>
+    <p><span class="pill">Soil wetness</span><span class="pill">Soil temperature</span><span class="pill">Dust</span>
+      <span class="pill">Heat stress (WBGT)</span><span class="pill">Air temperature, humidity, pressure</span>
+      <span class="pill">Light</span><span class="pill">Soil compaction</span></p>
+    <div class="note"><b>No online payment.</b> Choose what you need and leave your contact details. Our team will
+      contact you to confirm the price, availability and delivery. We never ask for card or bank details on this site.</div>
+  </div>
+  <img src="img/kit_1.jpg" alt="The complete Green Vision field kit in its open carry case: Hub, Field Node, two Sapling Tags and the Penetrometer in cut foam">
+</div>
+
+<div class="flow">
+  <div class="card"><h3>1 · Modules measure</h3><p>The Field Node, Sapling Tags and Penetrometer run on rechargeable batteries and send each reading to the Hub by ESP-NOW radio.</p></div>
+  <div class="card"><h3>2 · The Hub collects</h3><p>It shows the readings on its screen, warns with its light and buzzer, and stores them in its own memory, with or without internet.</p></div>
+  <div class="card"><h3>3 · The app uses them</h3><p>Over USB, over your local Wi-Fi, or through your Green Vision account from anywhere. Readings appear in the app's Field kit tab, on map layers and in reports.</p></div>
+</div>
+
+<div class="tabs">
+  <a href="#kit">Complete kit</a><a href="#hub">Hub</a><a href="#node">Field Node</a><a href="#tag_a">Sapling Tag A</a><a href="#tag_b">Sapling Tag B</a><a href="#pen">Penetrometer</a>
+</div>
+
+<!-- ======================= COMPLETE KIT ======================= -->
+<section class="card prod" id="kit" data-sku="kit">
+  <div class="gal" data-imgs="kit_1.jpg|The kit in its open case;kit_2.jpg|Inside the case: every module has its own cut-out"></div>
+  <div>
+    <h2>Complete field kit</h2>
+    <p class="tag">All five modules in one waterproof carry case, ready to take to a site.</p>
+    <h3>What it is</h3>
+    <p>Everything needed to survey a planting site and then look after it: one Hub, one Field Node, one Sapling Tag A,
+      one Sapling Tag B and the Penetrometer with its extension rod, plus a USB-C cable. Each sits in its own cut-out in
+      the foam of an IP67 Plastica Panaro MAX465 case.</p>
+    <h3>Why it is useful</h3>
+    <ul>
+      <li><b>Before planting:</b> push the Penetrometer in where the pits will go, and leave the Field Node out for a day to record dust and heat stress. Compacted ground shows up as a cost in the app: when the measured soil under a plot is root-limiting (2,000 kPa or more), the cost adds an allowance for larger pits.</li>
+      <li><b>After planting:</b> the Sapling Tags watch soil wetness at the young trees, and the Hub forecasts when a probe will reach 20 % so watering can be planned, not guessed.</li>
+      <li><b>Evidence:</b> point reports in the app add a "Measured on site" section with readings taken within 500 m in the last 24 hours (Penetrometer: 6 months).</li>
+    </ul>
+    <h3>In the box</h3>
+    <table class="specs">
+      <tr><td>Modules</td><td>Hub · Field Node · Sapling Tag A · Sapling Tag B · Penetrometer with extension rod</td></tr>
+      <tr><td>Also</td><td>USB-C cable · activation code card (one code per kit)</td></tr>
+      <tr><td>Case</td><td>Plastica Panaro MAX465H125S, IP67, pick-and-pluck foam</td></tr>
+      <tr><td>Case size</td><td>502 × 415 × 141 mm outside; 2.92 kg empty with foam</td></tr>
+    </table>
+    <p class="cap" style="margin-top:10px">The code on the card activates the kit on one Green Vision account; every kit feature in the app needs a signed-in account with the kit activated.</p>
+    <div class="buy"><div class="price">Price on request<small>We confirm the price when we contact you</small></div>
+      <div class="qty"><button type="button" data-d="-1" aria-label="Fewer">−</button><input type="text" inputmode="numeric" value="1" aria-label="Quantity"><button type="button" data-d="1" aria-label="More">+</button></div>
+      <button class="add" type="button">Add to order</button><span class="added"></span></div>
+  </div>
+</section>
+
+<!-- ======================= HUB ======================= -->
+<section class="card prod" id="hub" data-sku="hub">
+  <div class="gal" data-imgs="hub_1.jpg|Hub: LCD window, buzzer grille and status light in the lid;hub_2.jpg|Hub: USB-C power socket in the side wall"></div>
+  <div>
+    <h2>Hub</h2>
+    <p class="tag">The heart of the kit: collects every module's readings, shows them, warns you, and passes them to the app.</p>
+    <h3>What it does</h3>
+    <p>The Hub listens for the other modules over ESP-NOW radio, up to 48 modules per Hub. It shows the latest readings
+      on a 16 × 2 screen, and a status light under a frosted light pipe tells you how the site is at a glance:
+      <b>blue</b> while it waits for modules, <b>green</b> when they are reporting, <b>amber</b> for an early warning or a
+      module that has gone quiet, and <b>red</b> when a limit is crossed, with three beeps from the buzzer.</p>
+    <p>It sends the readings on three ways: over USB to the Green Vision desktop app, over your local Wi-Fi to the app on
+      the same network (a phone hotspot works), and over Wi-Fi to your Green Vision account, signed so they cannot be
+      forged, so you can see the site from anywhere.</p>
+    <h3>Why it is useful</h3>
+    <ul>
+      <li><b>Works without internet.</b> Every reading is stored in the Hub's own memory (about 2,500 readings). When the app or Wi-Fi comes back, it catches up from where it left off.</li>
+      <li><b>It thinks on site.</b> The Hub analyses each reading as it arrives: a forecast of heat stress one hour ahead, the hours until each soil probe reaches 20 %, unusual dust against the site's own baseline, battery life left, compaction class and stone or root strikes from the Penetrometer, and sensor faults such as an unplugged probe.</li>
+      <li><b>Keeps its settings.</b> Wi-Fi, account key and location survive power cuts and firmware updates.</li>
+    </ul>
+    <h3>Inside</h3>
+    <table class="specs">
+      <tr><td>Controller</td><td>ESP32 DevKit V1 (ESP32-WROOM-32E)</td></tr>
+      <tr><td>Display and alerts</td><td>16 × 2 LCD (I²C), 5 mm RGB LED under a clear light pipe, 5 V active buzzer</td></tr>
+      <tr><td>Power</td><td>USB-C panel socket: a power bank, phone charger or computer</td></tr>
+      <tr><td>Enclosure</td><td>128 × 68 × 36 mm, 3D-printed PETG, 4 × M2.5 lid screws</td></tr>
+      <tr><td>Planning guide</td><td>One Hub per 2 ha (the app's rule of thumb); more Hubs for larger land</td></tr>
+    </table>
+    <div class="buy"><div class="price">Price on request<small>We confirm the price when we contact you</small></div>
+      <div class="qty"><button type="button" data-d="-1" aria-label="Fewer">−</button><input type="text" inputmode="numeric" value="1" aria-label="Quantity"><button type="button" data-d="1" aria-label="More">+</button></div>
+      <button class="add" type="button">Add to order</button><span class="added"></span></div>
+  </div>
+</section>
+
+<!-- ======================= FIELD NODE ======================= -->
+<section class="card prod" id="node" data-sku="node">
+  <div class="gal" data-imgs="node_1.jpg|Field Node with its black globe and soil probe;node_2.jpg|Field Node: dust vents, light window and air-sensor slots in the lid"></div>
+  <div>
+    <h2>Field Node</h2>
+    <p class="tag">A small weather and air station for the site: dust, heat stress, air, light and soil, every 5 minutes.</p>
+    <h3>What it measures</h3>
+    <ul>
+      <li><b>Dust:</b> a Sharp GP2Y1010 optical sensor behind stainless-mesh vents. It gives a dust estimate in µg/m³ and the Hub places it in the CPCB PM2.5 bands. It sees all dust, not only PM2.5, so the app labels it a dust estimate.</li>
+      <li><b>Heat stress (WBGT):</b> a DS18B20 temperature probe inside a 40 mm black globe, combined with air temperature and humidity using the ISO 7243 outdoor formula. The standard globe is 150 mm, so this is labelled an estimate.</li>
+      <li><b>Air:</b> temperature and humidity (AHT20) and pressure (BMP280), through slots with mesh.</li>
+      <li><b>Light:</b> a BH1750 light sensor under a diffuser window.</li>
+      <li><b>Soil:</b> one capacitive soil-wetness probe.</li>
+    </ul>
+    <h3>Why it is useful</h3>
+    <p>Dust and heat decide which species will cope with a roadside or an open plot, and when it is safe to work there.
+      Measured values go into the app's map layers, the area panel and the species advice instead of estimates. The Hub
+      warns before heat crosses 31 °C WBGT within the hour, and flags dust that is unusual for that site.</p>
+    <h3>Inside</h3>
+    <table class="specs">
+      <tr><td>Controller</td><td>ESP32-C3 Super Mini, deep sleep between readings</td></tr>
+      <tr><td>Power</td><td>18650 Li-ion cell, 2000 mAh, charged over USB-C (protected TP4056 charger)</td></tr>
+      <tr><td>Reports</td><td>Every 5 minutes</td></tr>
+      <tr><td>Enclosure</td><td>105 × 63 × 33 mm, 3D-printed PETG, 2 × PG7 cable glands</td></tr>
+      <tr><td>Calibration</td><td>Dust zero in clean air and soil dry/wet, from the app</td></tr>
+      <tr><td>Planning guide</td><td>One Field Node per hectare (the app's rule of thumb)</td></tr>
+    </table>
+    <p class="cap" style="margin-top:10px">Reports through a Hub.</p>
+    <div class="buy"><div class="price">Price on request<small>We confirm the price when we contact you</small></div>
+      <div class="qty"><button type="button" data-d="-1" aria-label="Fewer">−</button><input type="text" inputmode="numeric" value="1" aria-label="Quantity"><button type="button" data-d="1" aria-label="More">+</button></div>
+      <button class="add" type="button">Add to order</button><span class="added"></span></div>
+  </div>
+</section>
+
+<!-- ======================= TAG A ======================= -->
+<div id="tags" style="scroll-margin-top:80px"></div>
+<section class="card prod" id="tag_a" data-sku="tag_a">
+  <div class="gal" data-imgs="tag_a_1.jpg|Sapling Tag A: three soil probes, soil temperature probe and four cable glands;tag_a_2.jpg|Sapling Tag A: NFC sticker and name on the lid, USB-C charging in the side"></div>
+  <div>
+    <h2>Sapling Tag A</h2>
+    <p class="tag">Soil wetness and soil temperature at the young trees, every 15 minutes.</p>
+    <h3>What it does</h3>
+    <p>Tag A has three capacitive soil-wetness probes and a waterproof DS18B20 soil-temperature probe, each through its
+      own sealed cable gland. Each probe's electronics end sits in a potting cup that is filled to seal it. It also
+      reports its own battery voltage. An NFC sticker on the lid identifies the tag.</p>
+    <h3>Why it is useful</h3>
+    <ul>
+      <li><b>Water when it is needed.</b> The Hub fits a trend through each probe's readings and estimates the hours until it reaches 20 %, turning the light amber when that is within 12 hours. A jump from watering or rain restarts the trend.</li>
+      <li><b>Better species choices.</b> Measured wetness feeds the app's species advice: when the soil reads below 15, it offers only low-water species.</li>
+      <li><b>Soil temperature</b> shows how hot the root zone gets, which young trees feel first.</li>
+    </ul>
+    <h3>Inside</h3>
+    <table class="specs">
+      <tr><td>Controller</td><td>ESP32-C3 Super Mini, deep sleep between readings</td></tr>
+      <tr><td>Sensors</td><td>3 × capacitive soil-moisture probe v1.2 · DS18B20 waterproof probe, 1 m cable</td></tr>
+      <tr><td>Power</td><td>18650 Li-ion cell, 2000 mAh, charged over USB-C; on a low battery it reports four times less often</td></tr>
+      <tr><td>Reports</td><td>Every 15 minutes</td></tr>
+      <tr><td>Enclosure</td><td>97 × 59 × 33 mm, 3D-printed PETG, 4 × PG7 cable glands, NFC sticker</td></tr>
+      <tr><td>Planning guide</td><td>One Sapling Tag per 0.25 ha, every fourth one a Tag A (the app's rule of thumb)</td></tr>
+    </table>
+    <p class="cap" style="margin-top:10px">Reports through a Hub. Soil % is a two-point wetness index (0 = dry air, 100 = water) after a dry/wet calibration in the app, not volumetric water content.</p>
+    <div class="buy"><div class="price">Price on request<small>We confirm the price when we contact you</small></div>
+      <div class="qty"><button type="button" data-d="-1" aria-label="Fewer">−</button><input type="text" inputmode="numeric" value="1" aria-label="Quantity"><button type="button" data-d="1" aria-label="More">+</button></div>
+      <button class="add" type="button">Add to order</button><span class="added"></span></div>
+  </div>
+</section>
+
+<!-- ======================= TAG B ======================= -->
+<section class="card prod" id="tag_b" data-sku="tag_b">
+  <div class="gal" data-imgs="tag_b_1.jpg|Sapling Tag B: three soil probes through three cable glands;tag_b_2.jpg|Sapling Tag B from the side: USB-C charging port"></div>
+  <div>
+    <h2>Sapling Tag B</h2>
+    <p class="tag">The same soil-wetness watch as Tag A, without the temperature probe, for covering more trees.</p>
+    <h3>What it does</h3>
+    <p>Tag B is Tag A without the soil-temperature probe: three capacitive soil-wetness probes through three sealed cable
+      glands, its battery voltage, and an NFC sticker on the lid. It reports every 15 minutes.</p>
+    <h3>Why it is useful</h3>
+    <p>Most of a planting only needs to know when the ground is drying out. Tag B gives every patch of saplings the same
+      watering forecast and alerts from the Hub as Tag A, and the app's planner suggests three Tag Bs for every Tag A.</p>
+    <h3>Inside</h3>
+    <table class="specs">
+      <tr><td>Controller</td><td>ESP32-C3 Super Mini, deep sleep between readings</td></tr>
+      <tr><td>Sensors</td><td>3 × capacitive soil-moisture probe v1.2</td></tr>
+      <tr><td>Power</td><td>18650 Li-ion cell, 2000 mAh, charged over USB-C</td></tr>
+      <tr><td>Reports</td><td>Every 15 minutes</td></tr>
+      <tr><td>Enclosure</td><td>97 × 59 × 33 mm, 3D-printed PETG, 3 × PG7 cable glands, NFC sticker</td></tr>
+    </table>
+    <p class="cap" style="margin-top:10px">Reports through a Hub. Soil % is a calibrated wetness index, not volumetric water content.</p>
+    <div class="buy"><div class="price">Price on request<small>We confirm the price when we contact you</small></div>
+      <div class="qty"><button type="button" data-d="-1" aria-label="Fewer">−</button><input type="text" inputmode="numeric" value="1" aria-label="Quantity"><button type="button" data-d="1" aria-label="More">+</button></div>
+      <button class="add" type="button">Add to order</button><span class="added"></span></div>
+  </div>
+</section>
+
+<!-- ======================= PENETROMETER ======================= -->
+<section class="card prod" id="pen" data-sku="pen">
+  <div class="gal" data-imgs="pen_1.jpg|Penetrometer: 30° cone on a stainless rod, with the extension rod beside it;pen_2.jpg|Penetrometer housing, load-cell shroud and push knob"></div>
+  <div>
+    <h2>Penetrometer</h2>
+    <p class="tag">Measures how hard the soil is to push through, the way roots feel it.</p>
+    <h3>What it does</h3>
+    <p>You push the knob and the cone goes into the ground. A 50 kg load cell under the knob measures the force all the
+      way down, and the Penetrometer sends the force profile and the peak <b>cone index</b> of each push: force divided by
+      the cone's base area, following ASAE S313 with a 30° cone of 12.83 mm base. It wakes when you press on it.</p>
+    <h3>Why it is useful</h3>
+    <ul>
+      <li><b>Find compacted ground before you dig.</b> The Hub classes each push; 2,000 kPa is where root growth becomes restricted.</li>
+      <li><b>Spot what is underneath.</b> A sudden spike and drop is flagged as a stone or root strike, and a step up in force marks a hard layer.</li>
+      <li><b>It changes the plan.</b> The app shows compaction on a map layer, and when the median cone index under a plot is 2,000 kPa or more, the cost adds an allowance for larger pits.</li>
+    </ul>
+    <h3>Inside</h3>
+    <table class="specs">
+      <tr><td>Sensing</td><td>50 kg load cell with HX711 amplifier, calibrated from the app with a known weight</td></tr>
+      <tr><td>Controller</td><td>ESP32-C3 Super Mini</td></tr>
+      <tr><td>Rod and cone</td><td>M8 stainless (SS304) rod, 300 mm, plus a 300 mm extension rod and coupling nut; 30° cone tip, 12.83 mm base</td></tr>
+      <tr><td>Depth</td><td>Read from 5 cm marks on the rod (there is no depth sensor)</td></tr>
+      <tr><td>Power</td><td>Rechargeable LiPo cell, USB-C charging port in the back of the housing</td></tr>
+      <tr><td>Housing</td><td>56 × 38 × 36 mm, 3D-printed PETG, with a load-cell shroud and push knob</td></tr>
+    </table>
+    <p class="cap" style="margin-top:10px">Reports through a Hub.</p>
+    <div class="buy"><div class="price">Price on request<small>We confirm the price when we contact you</small></div>
+      <div class="qty"><button type="button" data-d="-1" aria-label="Fewer">−</button><input type="text" inputmode="numeric" value="1" aria-label="Quantity"><button type="button" data-d="1" aria-label="More">+</button></div>
+      <button class="add" type="button">Add to order</button><span class="added"></span></div>
+  </div>
+</section>
+
+<!-- ======================= ORDER ======================= -->
+<section class="card" id="order">
+  <h2>Your order</h2>
+  <p class="dim" style="color:var(--soft);margin:0">No payment is taken here. We will contact you by email or phone to confirm the price, availability and delivery before anything is made or sent.</p>
+  <div class="lines" id="lines"><div class="empty">Nothing yet. Choose a product above and press <b>Add to order</b>.</div></div>
+
+  <form id="f" novalidate>
+    <div class="grid">
+      <div><label for="name">Full name</label><input type="text" id="name" name="name" autocomplete="name" maxlength="100" required></div>
+      <div><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" maxlength="254" required></div>
+      <div><label for="phone">Phone <small>(with country code if outside India)</small></label><input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="30" required></div>
+      <div><label for="pin">PIN / postal code</label><input type="text" id="pin" name="pin" autocomplete="postal-code" maxlength="10" required></div>
+      <div class="full"><label for="address">Delivery address <small>(house, street, area)</small></label><textarea id="address" name="address" autocomplete="street-address" maxlength="400" required></textarea></div>
+      <div><label for="city">City</label><input type="text" id="city" name="city" autocomplete="address-level2" maxlength="80" required></div>
+      <div><label for="state">State</label><input type="text" id="state" name="state" autocomplete="address-level1" maxlength="80" required></div>
+      <div class="full"><label for="note">Anything we should know? <small>(optional: your site, how many hectares, when you need it)</small></label><textarea id="note" name="note" maxlength="1000"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    </div>
+    <button class="add submit" type="submit" id="go">Place order (no payment)</button>
+    <p class="cap" style="text-align:center">Your details are sent only to the Green Vision support team, so we can contact you about this order.</p>
+    <div class="msg" id="msg"></div>
+  </form>
+  <div class="done" id="done" hidden>
+    <div style="font-size:40px">✓</div>
+    <h3>Thank you, your order is in.</h3>
+    <p>Order <b id="oid"></b>. Our team will contact you soon to confirm the price, availability and delivery.</p>
+    <p class="cap">No payment has been taken.</p>
+  </div>
+</section>
+
+<div class="foot">
+  <h3>About the numbers</h3>
+  <p>Dust is an estimate from an optical sensor that sees all dust, not a reference PM2.5 monitor. Heat stress (WBGT) uses
+    a 40 mm globe instead of the standard 150 mm, so it is an estimate. Soil % is a calibrated wetness index, not volumetric
+    water content. The Hub's forecasts are estimates from short histories and stay empty until there is enough data. The
+    planning rules of thumb (Hubs, Nodes and Tags per hectare) are labelled as such in the app.</p>
+  <p>Pictures are rendered from the modules' 3D design files. Enclosures are 3D-printed in green PETG; parts bought in
+    (boards, sensors, glands, cells) may differ in colour from the pictures.</p>
+  <p>Questions: <a href="mailto:greenvision.support@gmail.com">greenvision.support@gmail.com</a> · <a href="../">Download Green Vision</a></p>
+</div>
+</main>
+
+<div class="zoom" id="zoom"><img alt=""></div>
+
+<script>
+(function () {
+  "use strict";
+  var API = "https://green-vision-api.greenvision-rk.workers.dev";
+  var TEST = /[?&]test=1\b/.test(location.search);
+  if (TEST) document.getElementById("testbar").hidden = false;
+
+  var NAMES = { kit: "Complete field kit", hub: "Hub", node: "Field Node", tag_a: "Sapling Tag A", tag_b: "Sapling Tag B", pen: "Penetrometer" };
+  var IMG = { kit: "kit_1.jpg", hub: "hub_1.jpg", node: "node_1.jpg", tag_a: "tag_a_1.jpg", tag_b: "tag_b_1.jpg", pen: "pen_1.jpg" };
+  var ORDER = ["kit", "hub", "node", "tag_a", "tag_b", "pen"];
+  var MAX = 50;
+
+  var cart = {};
+  try { cart = JSON.parse(localStorage.getItem("gvShopCart") || "{}") || {}; } catch (e) { cart = {}; }
+  Object.keys(cart).forEach(function (k) { if (!NAMES[k] || !(cart[k] > 0)) delete cart[k]; });
+  function save() { try { localStorage.setItem("gvShopCart", JSON.stringify(cart)); } catch (e) {} }
+  var clamp = function (n) { n = parseInt(n, 10); return isNaN(n) ? 1 : Math.max(1, Math.min(MAX, n)); };
+
+  // Galleries
+  document.querySelectorAll(".gal").forEach(function (g) {
+    var imgs = g.getAttribute("data-imgs").split(";").map(function (s) { var p = s.split("|"); return { src: "img/" + p[0], cap: p[1] }; });
+    var main = document.createElement("img"); main.className = "main"; main.src = imgs[0].src; main.alt = imgs[0].cap; main.loading = "lazy";
+    var cap = document.createElement("div"); cap.className = "cap"; cap.textContent = imgs[0].cap;
+    var th = document.createElement("div"); th.className = "thumbs";
+    imgs.forEach(function (im, i) {
+      var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", im.cap); if (!i) b.className = "on";
+      var t = document.createElement("img"); t.src = im.src; t.alt = ""; t.loading = "lazy"; b.appendChild(t);
+      b.onclick = function () { main.src = im.src; main.alt = im.cap; cap.textContent = im.cap;
+        th.querySelectorAll("button").forEach(function (x) { x.className = ""; }); b.className = "on"; };
+      th.appendChild(b);
+    });
+    main.onclick = function () { var z = document.getElementById("zoom"); z.querySelector("img").src = main.src; z.style.display = "flex"; };
+    g.appendChild(main); g.appendChild(th); g.appendChild(cap);
+  });
+  document.getElementById("zoom").onclick = function () { this.style.display = "none"; };
+
+  // Quantity steppers and Add buttons
+  document.querySelectorAll("section.prod").forEach(function (s) {
+    var sku = s.getAttribute("data-sku"), inp = s.querySelector(".qty input"), msg = s.querySelector(".added");
+    s.querySelectorAll(".qty button").forEach(function (b) { b.onclick = function () { inp.value = clamp(clamp(inp.value) + +b.getAttribute("data-d")); }; });
+    inp.onchange = function () { inp.value = clamp(inp.value); };
+    s.querySelector(".add").onclick = function () {
+      cart[sku] = Math.min(MAX, (cart[sku] || 0) + clamp(inp.value)); save(); render();
+      msg.textContent = "Added ✓"; setTimeout(function () { msg.textContent = ""; }, 1800);
+    };
+  });
+
+  function render() {
+    var box = document.getElementById("lines"), n = 0;
+    box.innerHTML = "";
+    ORDER.forEach(function (k) {
+      if (!cart[k]) return; n += cart[k];
+      var row = document.createElement("div"); row.className = "line";
+      row.innerHTML = '<img alt=""><div class="nm"></div><div class="qty"><button type="button" aria-label="Fewer">−</button><input type="text" inputmode="numeric" aria-label="Quantity"><button type="button" aria-label="More">+</button></div><button class="rm" type="button">Remove</button>';
+      row.querySelector("img").src = "img/" + IMG[k];
+      var nm = row.querySelector(".nm"); nm.textContent = NAMES[k];
+      var sm = document.createElement("small"); sm.textContent = "Price on request"; nm.appendChild(sm);
+      var inp = row.querySelector("input"); inp.value = cart[k];
+      var bs = row.querySelectorAll(".qty button");
+      bs[0].onclick = function () { cart[k] = clamp(cart[k] - 1); save(); render(); };
+      bs[1].onclick = function () { cart[k] = clamp(cart[k] + 1); save(); render(); };
+      inp.onchange = function () { cart[k] = clamp(inp.value); save(); render(); };
+      row.querySelector(".rm").onclick = function () { delete cart[k]; save(); render(); };
+      box.appendChild(row);
+    });
+    if (!n) box.innerHTML = '<div class="empty">Nothing yet. Choose a product above and press <b>Add to order</b>.</div>';
+    document.getElementById("cartN").textContent = n;
+  }
+  render();
+
+  // Checkout
+  var f = document.getElementById("f"), go = document.getElementById("go"), msg = document.getElementById("msg");
+  function fail(t, el) { msg.className = "msg err"; msg.textContent = t; if (el) el.focus(); }
+  f.onsubmit = function (ev) {
+    ev.preventDefault(); msg.className = "msg"; msg.textContent = "";
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var items = ORDER.filter(function (k) { return cart[k]; }).map(function (k) { return { sku: k, qty: cart[k] }; });
+    if (!items.length) return fail("Your order is empty. Add a product above first.");
+    if (v("name").length < 2) return fail("Please give your name.", document.getElementById("name"));
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v("email"))) return fail("Please give a valid email address.", document.getElementById("email"));
+    if (!/^\+?\d{7,15}$/.test(v("phone").replace(/[\s\-().]/g, ""))) return fail("Please give a phone number (7 to 15 digits).", document.getElementById("phone"));
+    if (v("address").length < 5) return fail("Please give your delivery address.", document.getElementById("address"));
+    if (v("city").length < 2) return fail("Please give your city.", document.getElementById("city"));
+    if (v("state").length < 2) return fail("Please give your state.", document.getElementById("state"));
+    if (!/^[A-Za-z0-9 \-]{3,10}$/.test(v("pin"))) return fail("Please give your PIN / postal code.", document.getElementById("pin"));
+    var body = { name: v("name"), email: v("email"), phone: v("phone"), address: v("address"), city: v("city"),
+                 state: v("state"), pin: v("pin"), note: v("note"), items: items, website: v("website"), test: TEST };
+    go.disabled = true; go.textContent = "Sending…";
+    fetch(API + "/shop/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) {
+        if (!x.ok || !x.j.ok) throw new Error(x.j.error || "The order could not be sent.");
+        cart = {}; save(); render();
+        f.hidden = true; document.getElementById("oid").textContent = x.j.order + (x.j.test ? " (TEST)" : "");
+        document.getElementById("done").hidden = false;
+        document.getElementById("order").scrollIntoView();
+      })
+      .catch(function (e) {
+        fail((e && e.message && e.message !== "Failed to fetch") ? e.message
+          : "We could not reach the order service. Check your connection and try again, or write to greenvision.support@gmail.com.");
+      })
+      .then(function () { go.disabled = false; go.textContent = "Place order (no payment)"; });
+  };
+})();
+</script>
+</body></html>
