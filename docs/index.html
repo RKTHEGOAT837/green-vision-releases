@@ -53,6 +53,21 @@ ul{margin:8px 0 0;padding-left:20px;}
 .new{border-left:3px solid var(--brand);padding:2px 0 2px 14px;margin:0 0 6px;}
 .new h2{font-size:14px;margin:0 0 6px;}
 .hide{display:none;}
+.shots{margin:14px 0 0;}
+.shot{margin:0 0 20px;}
+.shot:last-child{margin-bottom:0;}
+.shot a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);
+  background:#0c1512;line-height:0;}
+.shot img{width:100%;height:auto;display:block;}
+.shot figcaption{font-size:13.5px;color:var(--soft);margin-top:8px;}
+.shot figcaption b{color:var(--ink);}
+.shot.small a{max-width:300px;}
+.sim{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;
+  color:#fff;background:#e5484d;border-radius:5px;padding:1px 6px;vertical-align:1px;}
+.new-list li{margin-bottom:9px;}
+a.more{color:var(--brand);font-weight:700;text-decoration:none;}
+a.more:hover{text-decoration:underline;}
+@media(max-width:480px){body{padding:18px 10px 40px;}.card{padding:20px 16px;}}
 </style></head><body><div class="w">
 
 <div class="card">
@@ -128,6 +143,92 @@ ul{margin:8px 0 0;padding-left:20px;}
   </div>
 </div>
 
+<div class="card" id="new">
+  <h1 style="font-size:17px">New in 1.6.3</h1>
+  <ul class="dim new-list">
+    <li><b>Four tabs along the top: Area, Traffic, Studio and Field kit.</b>
+        Cost, Review, History and Library now sit inside Studio, in a row of
+        views under its tab. Nothing was removed.</li>
+    <li><b>A tidier panel.</b> Back to the start screen, Email support and
+        Reset panel sizes moved into the &middot;&middot;&middot; menu in the
+        panel header. The panel is narrower and never covers more than about
+        two thirds of the window, so more of the map stays on screen.</li>
+    <li><b>The field kit.</b> Connect the kit's Hub over USB or Wi-Fi. Kit
+        status shows the Hub first, with a light for every module. Readings the
+        Hub uploads to your account reach the app from anywhere. A point report
+        shows them under &ldquo;Measured on site&rdquo;, beside the satellite and
+        weather estimates.</li>
+    <li><b>Kit data on the map and in designs.</b> Colour the map by soil
+        wetness, dust, heat stress or soil compaction. Measured soil wetness
+        feeds the species ranking. When the penetrometer finds compacted ground
+        under a design, the cost adds larger planting pits and says why.</li>
+    <li><b>Flash firmware from the app.</b> Write the latest firmware to any of
+        the five kit boards over USB, without the Arduino tools. Every file is
+        checked against its SHA-256 before it is written.</li>
+    <li><b>Updates tell you.</b> Studio updates download in the background.
+        When one is ready, Green Vision says so and offers to close, so the
+        new version starts next time.</li>
+    <li><b>The tour and the welcome cover all of this.</b> Replay the tour at
+        any time with <b>Ctrl + Alt + Shift + W</b>.</li>
+  </ul>
+  <p class="dim" style="margin-top:12px">Kit features need a Green Vision account and the
+  activation code from the card in the kit's box. Without a kit,
+  &ldquo;Add demo data&rdquo; shows how the Field kit tab works. Demo readings
+  are marked <span class="sim">SIMULATED</span> and are never uploaded or used
+  as measurements.</p>
+</div>
+
+<div class="card" id="screens">
+  <h1 style="font-size:17px">A look inside</h1>
+  <p class="dim">Screenshots of the app (installer 1.6.3, studio 1.9.33) in
+  Ahmedabad, taken on 9 December 2026. Tap a picture to see it full size.</p>
+  <p class="dim">Want to try before you download? The
+  <a class="more" href="https://rkthegoat837.github.io/green-vision/">lite web version</a>
+  runs in your browser, without the on-device AI and the offline map.</p>
+  <div class="shots">
+    <figure class="shot">
+      <a href="img/area.webp"><img src="img/area.webp" width="1400" height="845" loading="lazy"
+        alt="The Area tab: air quality, tree canopy, PM2.5, temperature and rainfall for 100 square kilometres around Khadia, Ahmedabad, with a point report on the right"></a>
+      <figcaption><b>Area.</b> Click anywhere and the 100&nbsp;km&sup2; around
+      it is measured: air quality, canopy, PM2.5, temperature and rainfall,
+      each with its source. The point report on the right suggests species
+      for that spot.</figcaption>
+    </figure>
+    <figure class="shot">
+      <a href="img/traffic.webp"><img src="img/traffic.webp" width="1400" height="845" loading="lazy"
+        alt="The Traffic tab: a congestion score, a weekday and weekend time slider, a 24-hour chart and the worst junctions marked on the map"></a>
+      <figcaption><b>Traffic.</b> Bottlenecks across the same area, scored hour
+      by hour for a weekday or a weekend, with the worst junctions listed.</figcaption>
+    </figure>
+    <figure class="shot">
+      <a href="img/studio.webp"><img src="img/studio.webp" width="1400" height="845" loading="lazy"
+        alt="The Studio tab with its row of views (Design, Cost, Review, History, Library) and a plot marked on the map"></a>
+      <figcaption><b>Studio.</b> Mark a plot on the map or open the 3D Builder.
+      Design, Cost, Review, History and Library are the row of views under
+      the Studio tab.</figcaption>
+    </figure>
+    <figure class="shot">
+      <a href="img/fieldkit.webp"><img src="img/fieldkit.webp" width="1400" height="845" loading="lazy"
+        alt="The Field kit tab showing demo data: map layer buttons, a Field Node card badged SIMULATED, and soil wetness markers with a legend on the map"></a>
+      <figcaption><b>Field kit</b>, shown here with the app's demo data: every
+      demo device carries the <span class="sim">SIMULATED</span> badge, and
+      its markers are dashed. Each figure names the sensor that measured it.</figcaption>
+    </figure>
+    <figure class="shot">
+      <a href="img/flash.webp"><img src="img/flash.webp" width="1240" height="860" loading="lazy"
+        alt="The Flash firmware page listing the Hub, Field Node, Sapling Tag A, Sapling Tag B and Penetrometer firmware"></a>
+      <figcaption><b>Flash firmware.</b> Pick a board, plug it in by USB and
+      press the button. Calibration and pairing stay on the board unless you
+      choose to erase everything.</figcaption>
+    </figure>
+    <figure class="shot small">
+      <a href="img/menu.webp"><img src="img/menu.webp" width="560" height="270" loading="lazy"
+        alt="The panel's more-options menu: Back to the start screen, Email support, Reset panel sizes and places"></a>
+      <figcaption><b>The &middot;&middot;&middot; menu</b> in the panel header.</figcaption>
+    </figure>
+  </div>
+</div>
+
 <div class="card">
   <h1 style="font-size:17px">What you get</h1>
   <ul class="dim">
@@ -147,7 +248,7 @@ ul{margin:8px 0 0;padding-left:20px;}
         Mumbai — and any point in India can be analysed on the map.</li>
     <li><b>Signing in is optional.</b> The app is fully usable without an
         account; an account adds saved projects, assistant memory, search
-        history and the shared Library.</li>
+        history, the shared Library and the field kit.</li>
   </ul>
   <p class="dim" style="margin-top:14px">A desktop shortcut is created for you.
   Opening it starts the engine automatically — nothing else to run. Installing a
@@ -168,9 +269,12 @@ ul{margin:8px 0 0;padding-left:20px;}
 <div class="card">
   <h1 style="font-size:17px">The field kit</h1>
   <p class="dim">Sensors that measure the site itself: soil wetness and
-  compaction, dust and heat stress, straight into the app. Order the whole
-  kit or single modules; no online payment, we contact you.</p>
-  <p style="margin-top:12px"><a href="shop/" style="color:#0e9f6e;font-weight:700;text-decoration:none">Visit the shop &rarr;</a></p>
+  compaction, dust and heat stress, straight into the app. A Hub, Field Nodes,
+  Sapling Tags and a penetrometer, all set up and updated from the Field kit
+  tab. Order the whole kit or single modules; no online payment, we contact
+  you.</p>
+  <p style="margin-top:12px"><a class="more" href="shop/">Visit the shop &rarr;</a>
+  &nbsp;&middot;&nbsp; <a class="more" href="#new">What the app does with it</a></p>
 </div>
 
 <div class="f">Green Vision — tree-planting prioritisation for Indian cities.</div>
