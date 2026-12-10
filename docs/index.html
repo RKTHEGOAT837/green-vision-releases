@@ -38,7 +38,7 @@ html{scroll-behavior:smooth;background:var(--bg)}
 body{margin:0;color:var(--ink);background:var(--bg);overflow-x:hidden;
   font:15px/1.6 "Segoe UI Variable Text","Segoe UI",-apple-system,Roboto,Helvetica,Arial,sans-serif;}
 a{color:inherit}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
 .hide{display:none!important}
 code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:5px;font-size:12px;word-break:break-all;color:#cfeee2}
@@ -83,6 +83,7 @@ code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:5px;font-siz
   mask-image:linear-gradient(transparent,#000 70%);-webkit-mask-image:linear-gradient(transparent,#000 70%);
   animation:floor 6s linear infinite}
 @keyframes floor{to{background-position:0 46px,0 0}}
+.hero .wrap.hero-in{max-width:1380px}
 .hero-in{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
 @media(max-width:960px){.hero-in{grid-template-columns:1fr;gap:34px}}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:800;letter-spacing:.22em;
@@ -118,7 +119,7 @@ h1.big{font-size:clamp(38px,6vw,72px);line-height:1.02;margin:16px 0 18px;letter
 .frame{position:relative;transform-style:preserve-3d;transition:transform .2s ease-out}
 .frame .glow{position:absolute;inset:-12%;background:radial-gradient(closest-side,rgba(18,185,129,.35),transparent);filter:blur(30px);z-index:-1;animation:pulse 5s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.55;transform:scale(.94)}}
-.frame .scr{border:1px solid rgba(120,220,180,.28);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);
+.frame .scr{width:100%;height:auto;border:1px solid rgba(120,220,180,.28);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);
   background:#0c1512;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
 .frame .tick{position:absolute;width:22px;height:22px;border-color:var(--g1);border-style:solid;opacity:.9}
 .frame .t1{top:-8px;left:-8px;border-width:2px 0 0 2px}.frame .t2{right:-8px;bottom:-8px;border-width:0 2px 2px 0}
@@ -360,9 +361,11 @@ footer a:hover{color:var(--ink)}
       app.</p>
       <a class="btn off" id="dlAndroid" aria-disabled="true">Coming soon</a>
       <div class="m" id="metaAndroid">Android 7 or later · 64-bit (arm64)</div>
+      <div class="m" style="margin-top:0"><a href="terms.html" style="color:var(--soft)">Terms of Use and Privacy Policy</a></div>
       <details class="how"><summary>How to install</summary>
         <p class="note">A beta installed outside the Play Store, signed with a test key. Uninstall it
-        before you install the Play Store version.</p>
+        before you install the Play Store version. Read the app's
+        <a href="terms.html">Terms of Use and Privacy Policy</a>.</p>
         <ol>
           <li>Download the <code>.apk</code> on your phone</li>
           <li>Open it. Android asks to <b>allow installs from this source</b>
@@ -490,7 +493,7 @@ footer a:hover{color:var(--ink)}
 
 <footer><div class="wrap">
   <div>Green Vision · tree-planting prioritisation for Indian cities</div>
-  <div><a href="#download">Download</a><a href="shop/">Shop</a><a href="reviews.html">Reviews</a><a href="https://rkthegoat837.github.io/green-vision/">Lite web version</a></div>
+  <div><a href="#download">Download</a><a href="shop/">Shop</a><a href="reviews.html">Reviews</a><a href="https://rkthegoat837.github.io/green-vision/">Lite web version</a><a href="terms.html">Terms &amp; privacy</a></div>
 </div></footer>
 
 <script>
