@@ -150,6 +150,7 @@ pre.j{background:var(--head);border:1px solid var(--line);border-radius:10px;pad
     <div class="tabs" role="tablist" id="tabs">
       <button role="tab" data-tab="overview">Overview</button>
       <button role="tab" data-tab="users">Users</button>
+      <button role="tab" data-tab="invite">Invite</button>
       <button role="tab" data-tab="release">Release &amp; notice</button>
       <button role="tab" data-tab="patch">Studio patch</button>
       <button role="tab" data-tab="kits">Field-kit codes</button>
@@ -180,6 +181,29 @@ pre.j{background:var(--head);border:1px solid var(--line);border-radius:10px;pad
         <thead><tr><th>Person</th><th>Organisation</th><th>Where</th><th>Sign-ins</th><th>Saved</th><th>Last seen</th><th>Access</th></tr></thead>
         <tbody id="rows"></tbody></table></div>
       <p class="d" style="margin-top:12px">Everything here was entered by the person at sign-up. No figure is computed or inferred.</p>
+    </section>
+
+    <!-- ===== Invite ===== -->
+    <section id="tab-invite" role="tabpanel" class="hide">
+      <h2>Invite a colleague</h2>
+      <p class="d">Sets up their account and emails them the download link with how to sign in. They sign in with
+        this address; there is no password. Inviting someone whose access you revoked does not restore it:
+        restore it on the Users tab first. Every invitation is in the audit log; 50 a day at most.</p>
+      <div class="grid2">
+        <label>Their email <input id="ivEmail" type="email" autocomplete="off" placeholder="name@organisation.gov.in"></label>
+        <label>Name <input id="ivName" autocomplete="off"></label>
+        <label>Organisation <input id="ivOrg" autocomplete="off"></label>
+        <label>Role <input id="ivRole" autocomplete="off"></label>
+        <label>City <input id="ivCity" autocomplete="off"></label>
+        <label>State <input id="ivState" autocomplete="off"></label>
+      </div>
+      <label>A note from you (optional, shown at the top of the email) <textarea id="ivNote" maxlength="600"></textarea></label>
+      <label>Edition <select id="ivEdition">
+        <option value="managed">Managed: sign-in required, and revoking access works (recommended)</option>
+        <option value="open">Open: runs without an account, revoking only removes their account</option></select></label>
+      <div class="row"><button id="ivSend">Send the invitation</button><span class="state" id="ivMsg"></span></div>
+      <h3>Sent from this page</h3>
+      <div class="tw"><table><thead><tr><th>When</th><th>To</th><th>Result</th></tr></thead><tbody id="ivRows"></tbody></table></div>
     </section>
 
     <!-- ===== Release & notice ===== -->

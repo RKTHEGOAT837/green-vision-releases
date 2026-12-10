@@ -49,7 +49,7 @@ async function api(path, body, raw) {
   const r = await fetch(API + path, opt);
   if (r.status === 401) { signOut(true); throw new Error("signed out — please sign in again"); }
   const j = await readJson(r);
-  if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+  if (!r.ok) throw new Error(j.message || j.error || ("HTTP " + r.status));
   return j;
 }
 const pub = (path, body) => fetch(API + path, { method: "POST", headers: { "Content-Type": "application/json" },
@@ -113,7 +113,7 @@ function bump() { clearTimeout(idle); if (token) idle = setTimeout(() => { signO
 
 /* ---------------- tabs ---------------- */
 const LOADERS = {
-  overview: loadOverview, users: loadUsers, release: loadNotice, patch: loadPatch, kits: loadKits,
+  overview: loadOverview, users: loadUsers, invite: loadInvites, release: loadNotice, patch: loadPatch, kits: loadKits,
   field: loadField, shop: loadShop, mail: loadMail, reviews: loadReviews, traffic: loadTrafficKey,
   access: loadAccess, audit: loadAudit
 };
@@ -239,6 +239,32 @@ $("csv").onclick = () => {
   a.href = URL.createObjectURL(new Blob([[head.join(","), ...body].join("\n")], { type: "text/csv" }));
   a.download = "green-vision-users.csv"; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+/* ---------------- invite ---------------- */
+/* The invitations already sent, read from the audit log so the list is the
+   same on every device and for every admin. */
+async function loadInvites() {
+  const j = await api("/admin/audit?limit=500");
+  const rows = (j.events || []).filter(e => e.action === "invited").slice(0, 50);
+  $("ivRows").innerHTML = rows.length ? rows.map(e => `<tr><td>${esc(stamp(e.ts))}</td><td>${esc(e.detail)}</td><td class="mut">by ${esc(e.who)}</td></tr>`).join("")
+    : `<tr><td colspan="3" class="mut">No invitations sent from the admin page yet.</td></tr>`;
+}
+$("ivSend").onclick = async () => {
+  const email = $("ivEmail").value.trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { $("ivMsg").textContent = "Type their email address."; return; }
+  const edition = $("ivEdition").value;
+  if (!confirm("Email an invitation to " + email + " (" + edition + " edition)?")) return;
+  $("ivSend").disabled = true; $("ivMsg").textContent = "Sending…";
+  try {
+    const v = id => $(id).value.trim();
+    const j = await api("/admin/invite", { email, name: v("ivName"), org: v("ivOrg"), role: v("ivRole"),
+      city: v("ivCity"), state: v("ivState"), note: v("ivNote"), edition });
+    $("ivMsg").textContent = "Sent to " + j.sent + (j.isNew ? " (new account)." : " (they already had an account).");
+    ["ivEmail", "ivName", "ivOrg", "ivRole", "ivCity", "ivState", "ivNote"].forEach(id => { $(id).value = ""; });
+    status = null; loadInvites();
+  } catch (e) { $("ivMsg").textContent = "Not sent — " + e.message; }
+  finally { $("ivSend").disabled = false; }
 };
 
 /* ---------------- release & notice ---------------- */
