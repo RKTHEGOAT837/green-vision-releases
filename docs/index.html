@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Download Green Vision for Windows</title>
+<title>Download Green Vision for Windows, macOS and Android</title>
+<meta name="description" content="Green Vision: tree-planting prioritisation for Indian cities. Air quality, canopy, traffic, soil and cost on one map, with an on-device assistant and a field kit that measures the site itself.">
+<meta name="theme-color" content="#06110d">
+<link rel="icon" href="green-vision-mark-128.png">
 <!--
   Hosted on GitHub Pages, next to the release it describes.
 
@@ -15,340 +18,539 @@
   or simply slow, the page still shows the right version and the right
   download, because the half that matters does not depend on it.
 
-  That is the whole reason it is built this way: the previous version read
-  everything from one API, so a billing problem on that host would have taken
-  the download page down with it.
+  The Android button works the same way: it looks for an .apk asset on a
+  release of this repository and stays "coming soon" until one exists. The
+  page never claims a download that is not there.
+
+  Every figure on this page is true to the app. The screenshots are of the
+  real studio; the field-kit screens use the app's own demo data, which the
+  app badges SIMULATED.
 -->
 <style>
-:root{--bg:#f2f5f3;--card:#fff;--ink:#0f2a22;--soft:#5c7168;--line:#dfe6e1;
-      --brand:#0e9f6e;--warn:#8a6d1f;--warnbg:#fdf6e3;}
-@media(prefers-color-scheme:dark){:root{--bg:#0c1512;--card:#121c19;--ink:#e8f2ee;
-      --soft:#9fb3aa;--line:#22322c;--warnbg:#2a2412;--warn:#e3c46a;}}
+:root{
+  --bg:#06110d; --bg2:#0a1914; --panel:rgba(18,34,28,.62); --line:rgba(120,220,180,.14);
+  --ink:#eaf6f1; --soft:#9db8ad; --dim:#6f8a80;
+  --g1:#12b981; --g2:#0e9f6e; --teal:#1fc8b4; --blue:#3b8ef0; --warn:#e9c46a; --red:#e5484d;
+  --cut:14px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);padding:32px 16px 56px;
-  font:15px/1.65 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;}
-.w{max-width:620px;margin:0 auto;}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:26px 24px;margin-bottom:16px;}
-.h{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
-.h img{width:46px;height:46px;border-radius:12px;display:block;}
-.n{font-size:19px;font-weight:800;letter-spacing:-.2px;}
-.t{font-size:10.5px;font-weight:700;color:var(--soft);letter-spacing:.13em;}
-h1{font-size:22px;margin:0 0 8px;}
-p{margin:0 0 14px;}
-.dim{color:var(--soft);font-size:13.5px;}
-a.btn{display:block;background:var(--brand);color:#fff;text-decoration:none;
-  text-align:center;padding:15px;border-radius:12px;font-weight:700;
-  font-size:15.5px;margin:18px 0 10px;}
-a.btn:hover{background:#0c8a5f;}
-.meta{font-size:12.5px;color:var(--soft);text-align:center;}
-code{background:rgba(128,128,128,.14);padding:2px 6px;border-radius:5px;
-  font-size:12px;word-break:break-all;}
-.warn{background:var(--warnbg);border:1px solid rgba(190,160,60,.35);
-  border-radius:12px;padding:16px 18px;margin:18px 0;}
-.warn b{color:var(--warn);}
-ol{margin:10px 0 0;padding-left:20px;} li{margin-bottom:6px;}
-ul{margin:8px 0 0;padding-left:20px;}
-.f{text-align:center;font-size:11.5px;color:var(--soft);margin-top:8px;}
-.new{border-left:3px solid var(--brand);padding:2px 0 2px 14px;margin:0 0 6px;}
-.new h2{font-size:14px;margin:0 0 6px;}
-.hide{display:none;}
-.shots{margin:14px 0 0;}
-.shot{margin:0 0 20px;}
-.shot:last-child{margin-bottom:0;}
-.shot a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);
-  background:#0c1512;line-height:0;}
-.shot img{width:100%;height:auto;display:block;}
-.shot figcaption{font-size:13.5px;color:var(--soft);margin-top:8px;}
-.shot figcaption b{color:var(--ink);}
-.shot.small a{max-width:300px;}
-.sim{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;
-  color:#fff;background:#e5484d;border-radius:5px;padding:1px 6px;vertical-align:1px;}
-.new-list li{margin-bottom:9px;}
-a.more{color:var(--brand);font-weight:700;text-decoration:none;}
-a.more:hover{text-decoration:underline;}
-@media(max-width:480px){body{padding:18px 10px 40px;}.card{padding:20px 16px;}}
-</style></head><body><div class="w">
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;color:var(--ink);background:var(--bg);overflow-x:hidden;
+  font:15px/1.6 "Segoe UI Variable Text","Segoe UI",-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.hide{display:none!important}
+code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:5px;font-size:12px;word-break:break-all;color:#cfeee2}
 
-<div class="card">
-  <div class="h">
-    <img src="green-vision-mark-128.png" alt="">
-    <div><div class="n">Green Vision</div><div class="t">ENVIRONMENTAL INTELLIGENCE</div></div>
-  </div>
+/* ---------- top bar: angled HUD strip ---------- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,backdrop-filter .3s,border-color .3s;
+  border-bottom:1px solid transparent}
+.bar.solid{background:rgba(6,17,13,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand b{font-size:17px;letter-spacing:-.2px}
+.brand small{display:block;font-size:9px;letter-spacing:.22em;color:var(--soft);font-weight:700;margin-top:-3px}
+.nav{margin-left:auto;display:flex;align-items:center;gap:4px;
+  clip-path:polygon(var(--cut) 0,100% 0,calc(100% - var(--cut)) 100%,0 100%);
+  background:linear-gradient(90deg,rgba(18,185,129,.10),rgba(59,142,240,.10));border:0;padding:0 18px}
+.nav a{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+  color:var(--soft);padding:12px 12px;position:relative;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:7px;height:2px;background:var(--g1);
+  transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav a:hover{color:var(--ink)} .nav a:hover::after{transform:scaleX(1)}
+.cta-mini{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+  padding:11px 18px;background:linear-gradient(90deg,var(--g1),var(--teal));color:#04140e;
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);white-space:nowrap}
+@media(max-width:860px){.nav{display:none}.bar .wrap{justify-content:space-between}}
 
-  <h1>Green Vision for Windows</h1>
-  <p class="dim">Tree-planting prioritisation for Indian cities — air quality,
-  canopy loss, traffic bottlenecks, soil and cost, on one map.</p>
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(100vh,860px);display:flex;align-items:center;padding:96px 0 70px;overflow:hidden;isolation:isolate}
+#sky{position:absolute;inset:0;z-index:-2;width:100%;height:100%}
+.aurora{position:absolute;inset:-20%;z-index:-3;filter:blur(70px);opacity:.75;
+  background:
+    radial-gradient(40% 35% at 20% 30%,rgba(18,185,129,.45),transparent 70%),
+    radial-gradient(35% 30% at 80% 20%,rgba(59,142,240,.35),transparent 70%),
+    radial-gradient(45% 40% at 60% 85%,rgba(31,200,180,.28),transparent 70%);
+  animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate3d(0,0,0) rotate(0)}100%{transform:translate3d(4%,-3%,0) rotate(8deg)}}
+.grid-floor{position:absolute;left:-10%;right:-10%;bottom:-2px;height:42%;z-index:-1;opacity:.35;
+  background:
+    linear-gradient(transparent 0 calc(100% - 1px),rgba(120,220,180,.35) 0) 0 0/100% 46px,
+    linear-gradient(90deg,transparent 0 calc(100% - 1px),rgba(120,220,180,.35) 0) 0 0/46px 100%;
+  transform:perspective(420px) rotateX(62deg);transform-origin:bottom;
+  mask-image:linear-gradient(transparent,#000 70%);-webkit-mask-image:linear-gradient(transparent,#000 70%);
+  animation:floor 6s linear infinite}
+@keyframes floor{to{background-position:0 46px,0 0}}
+.hero-in{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+@media(max-width:960px){.hero-in{grid-template-columns:1fr;gap:34px}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:800;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--g1)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--g1)}
+h1.big{font-size:clamp(38px,6vw,72px);line-height:1.02;margin:16px 0 18px;letter-spacing:-.03em;font-weight:900}
+.shine{background:linear-gradient(100deg,var(--g1) 0%,var(--teal) 30%,#bff5e2 45%,var(--blue) 60%,var(--g1) 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+.lede{font-size:clamp(15.5px,1.6vw,18px);color:var(--soft);max-width:560px;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:15px;
+  padding:16px 26px;color:#04140e;background:linear-gradient(90deg,var(--g1),var(--teal));
+  clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);position:relative;overflow:hidden;
+  transition:transform .2s,filter .2s;cursor:pointer;border:0}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);
+  animation:sweep 3.6s ease-in-out infinite}
+@keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.ghost{background:rgba(120,220,180,.12);color:var(--ink)}
+.btn.ghost:hover{background:rgba(120,220,180,.2)}
+.btn.ghost::after{display:none}
+.btn.off{background:rgba(255,255,255,.08);color:var(--dim);cursor:default}
+.btn.off::after{display:none}
+.btn.off:hover{transform:none}
+.hero .meta{font-size:12.5px;color:var(--dim);margin-top:14px;letter-spacing:.02em}
+.notice{margin:0 0 22px;padding:12px 16px;border-left:3px solid var(--g1);background:rgba(18,185,129,.08);max-width:560px}
+.notice b{display:block;font-size:14px}
+.notice p{margin:2px 0 0;color:var(--soft);font-size:13.5px}
 
-  <div class="new hide" id="whatsnew">
-    <h2 id="nTitle"></h2>
-    <p class="dim" id="nMsg" style="margin:0"></p>
-  </div>
+.frame{position:relative;transform-style:preserve-3d;transition:transform .2s ease-out}
+.frame .glow{position:absolute;inset:-12%;background:radial-gradient(closest-side,rgba(18,185,129,.35),transparent);filter:blur(30px);z-index:-1;animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55;transform:scale(.94)}}
+.frame .scr{border:1px solid rgba(120,220,180,.28);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);
+  background:#0c1512;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.frame .tick{position:absolute;width:22px;height:22px;border-color:var(--g1);border-style:solid;opacity:.9}
+.frame .t1{top:-8px;left:-8px;border-width:2px 0 0 2px}.frame .t2{right:-8px;bottom:-8px;border-width:0 2px 2px 0}
+.float{animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.scroll-cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;
+  color:var(--dim);font-weight:800;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none}
+.scroll-cue i{width:1.5px;height:34px;background:linear-gradient(var(--g1),transparent);animation:cue 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media(max-height:700px){.scroll-cue{display:none}}
 
-  <a class="btn" id="dl" href="https://github.com/RKTHEGOAT837/green-vision-releases/releases/latest">Download for Windows</a>
-  <div class="meta" id="meta">Windows 10 or 11 &nbsp;·&nbsp; 64-bit</div>
+/* ---------- sections ---------- */
+section{padding:84px 0;position:relative}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:30px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(28px,3.6vw,42px);margin:8px 0 0;letter-spacing:-.02em;line-height:1.08}
+.sec-h p{color:var(--soft);max-width:470px;margin:0}
+.panel{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
 
-  <div class="warn">
-    <p style="margin:0 0 6px"><b>Windows will show a warning. This is expected.</b></p>
-    <p style="margin:0 0 4px" class="dim">The installer is not code-signed — a
-    certificate costs a few hundred dollars a year, and this is an early build.
-    Windows SmartScreen flags any unsigned installer, however harmless. To
-    continue:</p>
-    <ol class="dim" style="margin-top:8px">
-      <li>Click <b>More info</b> on the blue "Windows protected your PC" dialog</li>
-      <li>Click <b>Run anyway</b></li>
-    </ol>
-    <div id="shaBlock" class="hide">
-      <p class="dim" style="margin:12px 0 0">If you would rather verify the file
-      first, its SHA-256 should be exactly:</p>
-      <p style="margin:6px 0 0"><code id="sha"></code></p>
-      <p class="dim" style="margin:8px 0 0">Check it in PowerShell with
-      <code id="shaCmd">Get-FileHash .\GreenVision-1.0.0-x64.exe</code></p>
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:26px 22px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1}
+.stat span{display:block;color:var(--soft);font-size:13px;margin-top:8px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* download tiles */
+.plats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.plats{grid-template-columns:1fr}}
+.plat{padding:26px 24px 22px;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.plat:hover{transform:translateY(-4px)}
+.plat .ico{width:44px;height:44px;display:grid;place-items:center;margin-bottom:14px;
+  background:linear-gradient(135deg,rgba(18,185,129,.22),rgba(59,142,240,.22));clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.plat .ico svg{width:22px;height:22px;color:var(--g1)}
+.plat h3{margin:0;font-size:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:10px;font-weight:800;letter-spacing:.12em;padding:3px 7px;background:var(--g2);color:#fff}
+.tag.amber{background:#8a6d1f}
+.plat p{color:var(--soft);font-size:14px;margin:8px 0 16px;flex:1}
+.plat .btn{justify-content:center;width:100%;font-size:14.5px;padding:14px 20px}
+.plat .m{font-size:12px;color:var(--dim);text-align:center;margin:10px 0 4px;min-height:18px}
+details.how{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+details.how summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--g1);list-style:none;display:flex;align-items:center;gap:8px}
+details.how summary::-webkit-details-marker{display:none}
+details.how summary::before{content:"+";font-size:16px;width:14px;transition:transform .2s}
+details.how[open] summary::before{transform:rotate(45deg)}
+details.how ol{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:13px}
+details.how li{margin-bottom:6px}
+details.how p{font-size:13px;color:var(--soft);margin:8px 0 0}
+.note{font-size:12.5px;color:var(--soft);background:rgba(233,196,106,.08);border:1px solid rgba(233,196,106,.25);padding:9px 11px;margin:0 0 12px}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start}
+@media(max-width:900px){.gal{grid-template-columns:1fr}}
+.gtabs{display:flex;flex-direction:column;gap:6px}
+@media(max-width:900px){.gtabs{flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 -22px;padding:0 22px}.gtabs::-webkit-scrollbar{display:none}}
+.gtab{all:unset;cursor:pointer;padding:14px 16px;position:relative;color:var(--soft);font-weight:700;font-size:14.5px;
+  border:1px solid transparent;transition:background .2s,color .2s;white-space:nowrap;overflow:hidden}
+.gtab small{display:block;font-weight:500;font-size:12px;color:var(--dim);white-space:normal}
+@media(max-width:900px){.gtab small{display:none}.gtab{flex:none}}
+.gtab:hover{color:var(--ink);background:rgba(255,255,255,.03)}
+.gtab.on{color:var(--ink);background:var(--panel);border-color:var(--line)}
+.gtab .bar2{position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--g1),var(--teal))}
+.gtab.on .bar2{animation:fill var(--dur,6s) linear forwards}
+.gal.paused .gtab.on .bar2{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.gview{position:relative}
+.gview .stage{display:block;position:relative;aspect-ratio:1400/845;overflow:hidden}
+.gview .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0c1512;
+  opacity:0;transform:scale(1.03);transition:opacity .6s,transform 1.2s}
+.gview .stage img.on{opacity:1;transform:none}
+.gcap{margin-top:14px;color:var(--soft);font-size:14px;min-height:46px}
+.gcap b{color:var(--ink)}
+.gfine{font-size:12px;color:var(--dim);margin-top:6px}
+.sim{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--red);
+  border-radius:4px;padding:1px 6px;vertical-align:1px}
+
+/* feature cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:960px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.cards{grid-template-columns:1fr}}
+.card{padding:22px 22px 20px;position:relative;overflow:hidden;transition:transform .25s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--x,50%) var(--y,0%),rgba(18,185,129,.14),transparent 60%);
+  opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card:hover{transform:translateY(-3px)}
+.card .n{font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--g1)}
+.card h3{font-size:17px;margin:8px 0 6px;line-height:1.3}
+.card p{margin:0;color:var(--soft);font-size:14px}
+.card.wide{grid-column:span 3}
+@media(max-width:960px){.card.wide{grid-column:span 2}}
+@media(max-width:620px){.card.wide{grid-column:auto}}
+
+/* field kit band */
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:900px){.kit{grid-template-columns:1fr}}
+.kit .ph{position:relative}
+.kit .ph img{clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);border:1px solid var(--line)}
+.kit ul{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:10px}
+.kit li{display:flex;gap:12px;color:var(--soft);font-size:14.5px}
+.kit li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;background:var(--g1);transform:rotate(45deg);box-shadow:0 0 12px var(--g1)}
+.kit li b{color:var(--ink)}
+
+/* marquee */
+.marq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;
+  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq div{display:flex;gap:42px;width:max-content;animation:marq 38s linear infinite}
+.marq span{font-size:13px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.marq span::before{content:"◆";color:var(--g1);margin-right:42px;font-size:9px;vertical-align:2px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+footer{padding:46px 0 60px;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--soft);text-decoration:none;margin-right:18px}
+footer a:hover{color:var(--ink)}
+
+@media(max-width:620px){
+  .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:4px 18px 14px;scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .cards .card{flex:0 0 82%;scroll-snap-align:center}
+  .cards .card.reveal{opacity:1;transform:none}
+  .swipe{display:block!important}
+  #tilt{display:none}
+  .hero{min-height:auto;padding-bottom:84px}
+}
+.swipe{display:none;font-size:11px;letter-spacing:.2em;font-weight:800;color:var(--dim);margin:-14px 0 14px}
+@media(max-width:560px){section{padding:64px 0}.wrap{padding:0 18px}.hero{padding-top:88px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+
+<header class="bar" id="bar"><div class="wrap">
+  <a class="brand" href="#top"><img src="green-vision-mark-128.png" alt=""><div><b>Green Vision</b><small>ENVIRONMENTAL INTELLIGENCE</small></div></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#download">Download</a><a href="#inside">Inside</a><a href="#new">What's new</a><a href="#kit">Field kit</a><a href="reviews.html">Reviews</a>
+  </nav>
+  <a class="cta-mini" href="#download">Get the app</a>
+</div></header>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="aurora" aria-hidden="true"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="grid-floor" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div>
+      <div class="eyebrow">Tree-planting prioritisation for Indian cities</div>
+      <h1 class="big">See where the city <span class="shine">needs green</span> next.</h1>
+      <p class="lede">Air quality, canopy loss, traffic bottlenecks, soil and cost on one
+      map. Design the planting in 2D or 3D, and measure the site itself with the
+      Green Vision field kit.</p>
+      <div class="btns">
+        <a class="btn" id="heroBtn" href="#download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+          <span id="heroLabel">Download for Windows</span></a>
+        <a class="btn ghost" href="#inside">Take a look inside</a>
+      </div>
+      <div class="meta" id="heroMeta">Windows 10 or 11 · macOS 12+ (beta) · Android app for the field kit: coming soon</div>
+      <div class="notice hide" style="margin:22px 0 0" id="whatsnew"><b id="nTitle"></b><p id="nMsg"></p></div>
+
+    </div>
+    <div class="frame float" id="tilt">
+      <div class="glow"></div>
+      <span class="tick t1"></span><span class="tick t2"></span>
+      <img class="scr" src="img/area.webp" width="1400" height="845"
+        alt="Green Vision's Area tab for Khadia, Ahmedabad: air quality, canopy, PM2.5, temperature and rainfall, with a point report">
     </div>
   </div>
+  <a class="scroll-cue" href="#download">SCROLL<i></i></a>
 </div>
 
-<div class="card">
-  <h1 style="font-size:17px">macOS <span style="font-size:11px;font-weight:700;
-    letter-spacing:.08em;vertical-align:middle;background:#0e9f6e;color:#fff;
-    border-radius:6px;padding:3px 7px;margin-left:6px">BETA</span></h1>
-  <p class="dim">The same app, the same engine, the same numbers.</p>
+<div class="marq" aria-hidden="true"><div>
+  <span>Area</span><span>Traffic</span><span>Studio</span><span>Field kit</span><span>3D Builder</span><span>Cost</span><span>Review</span><span>On-device assistant</span><span>Works offline</span>
+  <span>Area</span><span>Traffic</span><span>Studio</span><span>Field kit</span><span>3D Builder</span><span>Cost</span><span>Review</span><span>On-device assistant</span><span>Works offline</span>
+</div></div>
 
-  <p class="dim" style="background:rgba(180,150,40,.10);border:1px solid rgba(180,150,40,.30);
-     border-radius:10px;padding:11px 13px;font-size:13px;margin-bottom:16px">
-    <b>The Mac build runs behind Windows.</b> It is built and tested separately, so
-    its version may be older than the Windows one and new features can reach it
-    later. Nothing already in it stops working &mdash; it simply arrives second.
-  </p>
-
-  <a class="btn" id="dlMacArm" href="https://github.com/RKTHEGOAT837/green-vision/releases">Download for Apple Silicon</a>
-  <div class="meta" style="margin-bottom:14px">Apple Silicon &mdash; M1, M2, M3 or M4 &nbsp;&middot;&nbsp; macOS 12 or later</div>
-
-
-  <div class="warn">
-    <p style="margin:0 0 6px"><b>How to install</b></p>
-    <ol class="dim" style="margin-top:8px">
-      <li>Double-click the downloaded <code>.zip</code> to unpack it</li>
-      <li>Drag <b>Green Vision</b> into your <b>Applications</b> folder</li>
-      <li>Open it. macOS will say it cannot check the app for malicious
-          software &mdash; go to <b>System Settings &rsaquo; Privacy &amp;
-          Security</b>, scroll down, and click <b>Open Anyway</b>. Once only.</li>
-      <li>If it says the app is <b>damaged</b> instead, macOS has quarantined
-          the download. Open <b>Terminal</b> and run:<br>
-          <code>xattr -cr "/Applications/Green Vision.app"</code><br>
-          then open it again. The app is not damaged &mdash; that is what macOS
-          says about software it cannot trace to a paid Apple developer
-          account.</li>
-    </ol>
+<!-- ================= DOWNLOAD ================= -->
+<section id="download"><div class="wrap">
+  <div class="sec-h reveal">
+    <div><div class="eyebrow">Download</div><h2>Pick your device</h2></div>
+    <p>Everything installs with the app: the analysis engine, the map index and
+    the assistant. No Python, no setup, no API keys.</p>
   </div>
-</div>
 
-<div class="card" id="new">
-  <h1 style="font-size:17px">New in 1.6.3</h1>
-  <ul class="dim new-list">
-    <li><b>Four tabs along the top: Area, Traffic, Studio and Field kit.</b>
-        Cost, Review, History and Library now sit inside Studio, in a row of
-        views under its tab. Nothing was removed.</li>
-    <li><b>A tidier panel.</b> Back to the start screen, Email support and
-        Reset panel sizes moved into the &middot;&middot;&middot; menu in the
-        panel header. The panel is narrower and never covers more than about
-        two thirds of the window, so more of the map stays on screen.</li>
-    <li><b>The field kit.</b> Connect the kit's Hub over USB or Wi-Fi. Kit
-        status shows the Hub first, with a light for every module. Readings the
-        Hub uploads to your account reach the app from anywhere. A point report
-        shows them under &ldquo;Measured on site&rdquo;, beside the satellite and
-        weather estimates.</li>
-    <li><b>Kit data on the map and in designs.</b> Colour the map by soil
-        wetness, dust, heat stress or soil compaction. Measured soil wetness
-        feeds the species ranking. When the penetrometer finds compacted ground
-        under a design, the cost adds larger planting pits and says why.</li>
-    <li><b>Flash firmware from the app.</b> Write the latest firmware to any of
-        the five kit boards over USB, without the Arduino tools. Every file is
-        checked against its SHA-256 before it is written.</li>
-    <li><b>Updates tell you.</b> Studio updates download in the background.
-        When one is ready, Green Vision says so and offers to close, so the
-        new version starts next time.</li>
-    <li><b>The tour and the welcome cover all of this.</b> Replay the tour at
-        any time with <b>Ctrl + Alt + Shift + W</b>.</li>
-  </ul>
-  <p class="dim" style="margin-top:12px">Kit features need a Green Vision account and the
-  activation code from the card in the kit's box. Without a kit,
-  &ldquo;Add demo data&rdquo; shows how the Field kit tab works. Demo readings
-  are marked <span class="sim">SIMULATED</span> and are never uploaded or used
-  as measurements.</p>
-</div>
+  <div class="plats">
+    <!-- Windows -->
+    <div class="plat panel reveal">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.5-1v7H3zM11.5 4.3L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg></div>
+      <h3>Windows</h3>
+      <p>The full app. Installing a newer version replaces the old one; your
+      projects and your sign-in are kept.</p>
+      <a class="btn" id="dl" href="https://github.com/RKTHEGOAT837/green-vision-releases/releases/latest">Download for Windows</a>
+      <div class="m" id="meta">Windows 10 or 11 · 64-bit</div>
+      <details class="how"><summary>Windows shows a warning: how to continue</summary>
+        <p>The installer is not code-signed (a certificate costs a few hundred
+        dollars a year), so SmartScreen flags it, however harmless.</p>
+        <ol><li>Click <b>More info</b> on the blue "Windows protected your PC" dialog</li>
+            <li>Click <b>Run anyway</b></li></ol>
+        <div id="shaBlock" class="hide">
+          <p>To verify the file first, its SHA-256 should be exactly:</p>
+          <p><code id="sha"></code></p>
+          <p>Check it in PowerShell with <code id="shaCmd">Get-FileHash .\GreenVision-x64.exe</code></p>
+        </div>
+      </details>
+    </div>
 
-<div class="card" id="screens">
-  <h1 style="font-size:17px">A look inside</h1>
-  <p class="dim">Screenshots of the app (installer 1.6.3, studio 1.9.33) in
-  Ahmedabad, taken on 9 December 2026. Tap a picture to see it full size.</p>
-  <p class="dim">Want to try before you download? The
-  <a class="more" href="https://rkthegoat837.github.io/green-vision/">lite web version</a>
-  runs in your browser, without the on-device AI and the offline map.</p>
-  <div class="shots">
-    <figure class="shot">
-      <a href="img/area.webp"><img src="img/area.webp" width="1400" height="845" loading="lazy"
-        alt="The Area tab: air quality, tree canopy, PM2.5, temperature and rainfall for 100 square kilometres around Khadia, Ahmedabad, with a point report on the right"></a>
-      <figcaption><b>Area.</b> Click anywhere and the 100&nbsp;km&sup2; around
-      it is measured: air quality, canopy, PM2.5, temperature and rainfall,
-      each with its source. The point report on the right suggests species
-      for that spot.</figcaption>
-    </figure>
-    <figure class="shot">
-      <a href="img/traffic.webp"><img src="img/traffic.webp" width="1400" height="845" loading="lazy"
-        alt="The Traffic tab: a congestion score, a weekday and weekend time slider, a 24-hour chart and the worst junctions marked on the map"></a>
-      <figcaption><b>Traffic.</b> Bottlenecks across the same area, scored hour
-      by hour for a weekday or a weekend, with the worst junctions listed.</figcaption>
-    </figure>
-    <figure class="shot">
-      <a href="img/studio.webp"><img src="img/studio.webp" width="1400" height="845" loading="lazy"
-        alt="The Studio tab with its row of views (Design, Cost, Review, History, Library) and a plot marked on the map"></a>
-      <figcaption><b>Studio.</b> Mark a plot on the map or open the 3D Builder.
-      Design, Cost, Review, History and Library are the row of views under
-      the Studio tab.</figcaption>
-    </figure>
-    <figure class="shot">
-      <a href="img/fieldkit.webp"><img src="img/fieldkit.webp" width="1400" height="845" loading="lazy"
-        alt="The Field kit tab showing demo data: map layer buttons, a Field Node card badged SIMULATED, and soil wetness markers with a legend on the map"></a>
-      <figcaption><b>Field kit</b>, shown here with the app's demo data: every
-      demo device carries the <span class="sim">SIMULATED</span> badge, and
-      its markers are dashed. Each figure names the sensor that measured it.</figcaption>
-    </figure>
-    <figure class="shot">
-      <a href="img/flash.webp"><img src="img/flash.webp" width="1240" height="860" loading="lazy"
-        alt="The Flash firmware page listing the Hub, Field Node, Sapling Tag A, Sapling Tag B and Penetrometer firmware"></a>
-      <figcaption><b>Flash firmware.</b> Pick a board, plug it in by USB and
-      press the button. Calibration and pairing stay on the board unless you
-      choose to erase everything.</figcaption>
-    </figure>
-    <figure class="shot small">
-      <a href="img/menu.webp"><img src="img/menu.webp" width="560" height="270" loading="lazy"
-        alt="The panel's more-options menu: Back to the start screen, Email support, Reset panel sizes and places"></a>
-      <figcaption><b>The &middot;&middot;&middot; menu</b> in the panel header.</figcaption>
-    </figure>
+    <!-- macOS -->
+    <div class="plat panel reveal" style="transition-delay:.08s">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8C6.8 7.3 5.3 8.2 4.5 9.6c-1.7 2.9-.4 7.2 1.2 9.6.8 1.1 1.7 2.4 3 2.3 1.2 0 1.6-.8 3.1-.8s1.8.8 3.1.8c1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.7-1-2.7-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg></div>
+      <h3>macOS <span class="tag">BETA</span></h3>
+      <p>The same app, the same engine, the same numbers. Built and tested
+      separately, so new features can reach the Mac second.</p>
+      <a class="btn" id="dlMacArm" href="https://github.com/RKTHEGOAT837/green-vision/releases">Download for Apple Silicon</a>
+      <div class="m">M1, M2, M3 or M4 · macOS 12 or later</div>
+      <details class="how"><summary>How to install</summary>
+        <ol>
+          <li>Double-click the downloaded <code>.zip</code> to unpack it</li>
+          <li>Drag <b>Green Vision</b> into your <b>Applications</b> folder</li>
+          <li>Open it. If macOS says it cannot check the app, go to <b>System
+              Settings › Privacy &amp; Security</b>, scroll down and click
+              <b>Open Anyway</b>. Once only.</li>
+          <li>If it says the app is <b>damaged</b>, macOS has quarantined the
+              download. In <b>Terminal</b> run<br><code>xattr -cr "/Applications/Green Vision.app"</code><br>
+              and open it again. The app is not damaged: that is what macOS says
+              about software not traced to a paid Apple developer account.</li>
+        </ol>
+      </details>
+    </div>
+
+    <!-- Android -->
+    <div class="plat panel reveal" style="transition-delay:.16s">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5l1.7-3a.4.4 0 00-.7-.4l-1.8 3A10.5 10.5 0 0012 8.2c-1.7 0-3.3.3-4.8.9l-1.8-3a.4.4 0 00-.7.4l1.7 3A9.6 9.6 0 002 17h20a9.6 9.6 0 00-4.4-7.5zM7 14.2a1 1 0 110-2 1 1 0 010 2zm10 0a1 1 0 110-2 1 1 0 010 2z"/></svg></div>
+      <h3>Android <span class="tag amber">TEST BUILD</span></h3>
+      <p>The phone app for the field kit: Hub and module status, readings with
+      24-hour and 7-day trends, alerts and a map. Same account as the desktop
+      app.</p>
+      <a class="btn off" id="dlAndroid" aria-disabled="true">Android app: coming soon</a>
+      <div class="m" id="metaAndroid">Android 7 or later · 64-bit (arm64)</div>
+      <details class="how"><summary>How to install</summary>
+        <p class="note">A test build installed outside the Play Store. Uninstall it
+        before you install the Play Store version.</p>
+        <ol>
+          <li>Download the <code>.apk</code> on your phone</li>
+          <li>Open it. Android asks to <b>allow installs from this source</b>
+              (Install unknown apps): allow it for your browser or Files app</li>
+          <li>Tap <b>Install</b>, then sign in with the same account you use on
+              the desktop</li>
+        </ol>
+      </details>
+    </div>
   </div>
-</div>
+</div></section>
 
-<div class="card">
-  <h1 style="font-size:17px">What you get</h1>
-  <ul class="dim">
-    <li><b>Everything is included.</b> No Python, no setup, no API keys. The
-        analysis engine and a 2.6-million-feature map index install with the app.</li>
-    <li><b>It works offline.</b> Map reads are answered from your own machine
-        rather than a public server, so the Traffic tab and the area census load
-        in under a second and never hit a rate limit.</li>
-    <li><b>An assistant that runs on your machine.</b> A compressed
-        1.5-billion-parameter model, through Intel OpenVINO. It works out which
-        question you asked, and answers the ones the measurements alone cannot.
-        Every figure it writes is checked against those measurements first: a
-        number that is not in the readings means the answer is discarded rather
-        than shown. Answers it wrote are labelled, because they are the only
-        sentences in the app that are written rather than computed.</li>
-    <li><b>Five cities baked in</b> — Ahmedabad, Bengaluru, Chennai, Delhi and
-        Mumbai — and any point in India can be analysed on the map.</li>
-    <li><b>Signing in is optional.</b> The app is fully usable without an
-        account; an account adds saved projects, assistant memory, search
-        history, the shared Library and the field kit.</li>
-  </ul>
-  <p class="dim" style="margin-top:14px">A desktop shortcut is created for you.
-  Opening it starts the engine automatically — nothing else to run. Installing a
-  newer version replaces this one; your projects and your sign-in are kept.</p>
-</div>
+<!-- ================= INSIDE ================= -->
+<section id="inside" style="padding-top:30px"><div class="wrap">
+  <div class="sec-h reveal">
+    <div><div class="eyebrow">A look inside</div><h2>Four tabs. One map.</h2></div>
+    <p>Screenshots of the real app in Ahmedabad (studio 1.9.33, 9&nbsp;December
+    2026). Tap a picture to see it full size.</p>
+  </div>
+  <div class="gal reveal" id="gal">
+    <div class="gtabs" role="tablist" aria-label="Screenshots"></div>
+    <div class="gview">
+      <a class="stage panel" id="stageLink" href="img/area.webp" target="_blank" rel="noopener"></a>
+      <div class="gcap" id="gcap" aria-live="polite"></div>
+    </div>
+  </div>
+</div></section>
 
-<!-- The reviews page existed for a week with nothing linking to it: it was
-     reachable from inside the app and from nowhere on the web, which is the
-     one place somebody deciding whether to download 1.33 GB is standing. -->
-<div class="card">
-  <h1 style="font-size:17px">What people say</h1>
-  <p class="dim">Planners, horticulture officers, students and volunteers on
-  what the app is actually like to use — in their words, and several of
-  them on video.</p>
-  <p style="margin-top:12px"><a href="reviews.html" style="color:#0e9f6e;font-weight:700;text-decoration:none">Read the reviews &rarr;</a></p>
-</div>
+<!-- ================= STATS ================= -->
+<div class="wrap reveal"><div class="stats">
+  <div class="stat"><b data-count="100" data-suffix=" km²">100 km²</b><span>measured around every point you click</span></div>
+  <div class="stat"><b data-count="2.6" data-dec="1" data-suffix=" M">2.6 M</b><span>map features in the offline index</span></div>
+  <div class="stat"><b data-count="1.5" data-dec="1" data-suffix=" B">1.5 B</b><span>parameter assistant, run on your machine</span></div>
+  <div class="stat"><b data-count="5">5</b><span>cities baked in; anywhere in India on the map</span></div>
+</div></div>
 
-<div class="card">
-  <h1 style="font-size:17px">The field kit</h1>
-  <p class="dim">Sensors that measure the site itself: soil wetness and
-  compaction, dust and heat stress, straight into the app. A Hub, Field Nodes,
-  Sapling Tags and a penetrometer, all set up and updated from the Field kit
-  tab. Order the whole kit or single modules; no online payment, we contact
-  you.</p>
-  <p style="margin-top:12px"><a class="more" href="shop/">Visit the shop &rarr;</a>
-  &nbsp;&middot;&nbsp; <a class="more" href="#new">What the app does with it</a></p>
-</div>
+<!-- ================= WHAT'S NEW ================= -->
+<section id="new"><div class="wrap">
+  <div class="sec-h reveal">
+    <div><div class="eyebrow">What's new</div><h2>Since 1.6.3</h2></div>
+    <p>Kit features need a Green Vision account and the activation code from the
+    card in the kit's box. Without a kit, "Add demo data" shows how the tab works;
+    demo readings are marked <span class="sim">SIMULATED</span> and never uploaded.</p>
+  </div>
+  <div class="swipe">SWIPE →</div>
+  <div class="cards">
+    <div class="card panel reveal"><div class="n">01 · LAYOUT</div><h3>Four tabs along the top</h3>
+      <p>Area, Traffic, Studio and Field kit. Cost, Review, History and Library sit inside Studio, in a row of views under its tab.</p></div>
+    <div class="card panel reveal"><div class="n">02 · LAYOUT</div><h3>A tidier panel</h3>
+      <p>Back, Email support and Reset panel sizes moved into the ··· menu. The panel never covers more than about two thirds of the window.</p></div>
+    <div class="card panel reveal"><div class="n">03 · FIELD KIT</div><h3>Connect the Hub</h3>
+      <p>Over USB or Wi-Fi. Kit status shows the Hub first, with a light for every module.</p></div>
+    <div class="card panel reveal"><div class="n">04 · FIELD KIT</div><h3>Readings from anywhere</h3>
+      <p>Readings the Hub uploads to your account reach the app wherever you are. A point report shows them under "Measured on site", beside the satellite and weather estimates.</p></div>
+    <div class="card panel reveal"><div class="n">05 · FIELD KIT</div><h3>On the map and in designs</h3>
+      <p>Colour the map by soil wetness, dust, heat stress or compaction. Measured soil feeds the species ranking; compacted ground adds larger planting pits to the cost.</p></div>
+    <div class="card panel reveal"><div class="n">06 · FIELD KIT</div><h3>Flash firmware from the app</h3>
+      <p>Write the latest firmware to any of the five kit boards over USB, without the Arduino tools. Each file is checked against its SHA-256 first.</p></div>
+    <div class="card panel reveal"><div class="n">07 · ASSISTANT</div><h3>Asks your kit</h3>
+      <p>The assistant answers field-kit questions from your measured readings.</p></div>
+    <div class="card panel reveal"><div class="n">08 · UPDATES</div><h3>Updates tell you</h3>
+      <p>Studio updates download in the background. When one is ready, Green Vision says so and offers to close, so it starts next time.</p></div>
+    <div class="card panel reveal"><div class="n">09 · INSTALL</div><h3>Installs cleanly over an old copy</h3>
+      <p>The installer closes every part of Green Vision first, including its engine. The tour covers the new layout; replay it with Ctrl + Alt + Shift + W.</p></div>
+  </div>
+</div></section>
 
-<div class="f">Green Vision — tree-planting prioritisation for Indian cities.</div>
-</div>
+<!-- ================= WHAT YOU GET ================= -->
+<section style="padding-top:20px"><div class="wrap">
+  <div class="sec-h reveal"><div><div class="eyebrow">What you get</div><h2>Built to be trusted</h2></div></div>
+  <div class="swipe">SWIPE →</div>
+  <div class="cards">
+    <div class="card panel reveal"><div class="n">OFFLINE</div><h3>It works offline</h3>
+      <p>Map reads are answered from your own machine, so the Traffic tab and the area census load in under a second and never hit a rate limit.</p></div>
+    <div class="card panel reveal"><div class="n">ON-DEVICE AI</div><h3>An assistant that runs on your machine</h3>
+      <p>A compressed 1.5-billion-parameter model through Intel OpenVINO. Every figure it writes is checked against the measurements first; an answer with a number that is not in the readings is discarded. AI-written answers are labelled.</p></div>
+    <div class="card panel reveal"><div class="n">ACCOUNT</div><h3>Signing in is optional</h3>
+      <p>The app is fully usable without an account. An account adds saved projects, assistant memory, search history, the shared Library and the field kit.</p></div>
+  </div>
+</div></section>
+
+<!-- ================= FIELD KIT ================= -->
+<section id="kit"><div class="wrap kit">
+  <div class="reveal">
+    <div class="eyebrow">The field kit</div>
+    <h2 style="font-size:clamp(28px,3.6vw,42px);margin:8px 0 10px;letter-spacing:-.02em;line-height:1.08">Measure the site itself</h2>
+    <p style="color:var(--soft);margin:0">Satellites estimate; the kit measures. Soil wetness and compaction,
+    dust and heat stress, straight into the app.</p>
+    <ul>
+      <li><span><b>Hub</b> collects every module's readings by radio and reaches the app over USB, Wi-Fi or your account.</span></li>
+      <li><span><b>Field Node</b>, a small weather and air station: dust, heat stress, air, light and soil.</span></li>
+      <li><span><b>Sapling Tags</b> for soil wetness (and, on Tag A, soil temperature) at the young trees.</span></li>
+      <li><span><b>Penetrometer</b> for soil compaction.</span></li>
+    </ul>
+    <div class="btns">
+      <a class="btn" href="shop/">Visit the shop</a>
+      <a class="btn ghost" href="#download">Get the phone app</a>
+    </div>
+    <p style="color:var(--dim);font-size:12.5px;margin-top:14px">Order the whole kit or single modules. No online payment: we contact you.</p>
+  </div>
+  <div class="ph reveal" style="transition-delay:.1s">
+    <img src="shop/img/kit_1.jpg" loading="lazy" alt="The Green Vision field kit in its open carry case: Hub, Field Node, two Sapling Tags and the Penetrometer">
+  </div>
+</div></section>
+
+<!-- ================= REVIEWS ================= -->
+<section style="padding-top:10px"><div class="wrap">
+  <div class="panel reveal" style="padding:34px 30px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+    <div><div class="eyebrow">What people say</div>
+      <h2 style="margin:8px 0 6px;font-size:clamp(24px,3vw,32px)">Planners, officers, students, volunteers</h2>
+      <p style="margin:0;color:var(--soft)">What the app is actually like to use, in their words, several on video.</p></div>
+    <a class="btn ghost" href="reviews.html">Read the reviews →</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div>Green Vision · tree-planting prioritisation for Indian cities</div>
+  <div><a href="#download">Download</a><a href="shop/">Shop</a><a href="reviews.html">Reviews</a><a href="https://rkthegoat837.github.io/green-vision/">Lite web version</a></div>
+</div></footer>
 
 <script>
 const REPO = "RKTHEGOAT837/green-vision-releases";
 const API  = "https://green-vision-api.greenvision-rk.workers.dev";
 const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* 1. The file, from GitHub. This is the half that must never depend on
-      anything we run ourselves. */
+/* ---------- 1. Files from GitHub. This half must never depend on anything
+   we run ourselves. Releases are listed rather than taking /latest, so a
+   release that carries only the Android .apk can never take over the
+   Windows button: Windows uses the newest published release that has the
+   open-edition .exe; Android uses the newest release that has an .apk. */
+const plat = /android/i.test(navigator.userAgent) ? "android"
+           : /Mac/i.test(navigator.platform || navigator.userAgent) ? "mac" : "win";
+
 (async () => {
   try {
-    const r = await fetch("https://api.github.com/repos/" + REPO + "/releases/latest",
+    const r = await fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=30",
                           { headers: { Accept: "application/vnd.github+json" } });
     if (!r.ok) return;
-    const rel = await r.json();
+    const all = (await r.json()).filter(x => !x.draft);
 
-    /* The OPEN edition, explicitly.
-
-       A release now carries two .exe assets, and a bare `find` returns
-       whichever GitHub happens to list first - not a promise about which
-       edition that is. The managed build is invite-only and deliberately
-       not offered here: it is unusable without an account, so a stranger
-       downloading it from a public page would meet a locked screen and no
-       way through it. */
-    const exe = (rel.assets || []).find(a => /\.exe$/i.test(a.name) &&
-                                             !/managed/i.test(a.name));
-    if (exe) {
+    /* The OPEN edition, explicitly: the managed build is invite-only and
+       unusable without an account, so it is never offered here. */
+    const isExe = a => /\.exe$/i.test(a.name) && !/managed/i.test(a.name);
+    const rel = all.find(x => !x.prerelease && (x.assets || []).some(isExe));
+    if (rel) {
+      const exe = rel.assets.find(isExe);
       $("dl").href = exe.browser_download_url;
-      $("dl").textContent = "Download for Windows";
       $("shaCmd").textContent = "Get-FileHash .\\" + exe.name;
-    }
+      const version = String(rel.tag_name || "").replace(/^v/, "");
+      $("meta").textContent = [version ? "Version " + version : null, "Windows 10 or 11", "64-bit",
+        exe.size ? Math.round(exe.size / 1048576) + " MB" : null].filter(Boolean).join(" · ");
+      if (plat === "win") $("heroBtn").href = exe.browser_download_url;
 
-    const version = String(rel.tag_name || "").replace(/^v/, "");
-    $("meta").textContent =
-      [version ? "Version " + version : null, "Windows 10 or 11", "64-bit"]
-        .filter(Boolean).join(" · ");
-
-    /* The hash, from a SHA256SUMS.txt asset if one is published, otherwise
-       from the release notes. Neither is guessed: if there is no hash the
-       block stays hidden rather than showing one that might be wrong. */
-    let sha = "";
-    const sums = (rel.assets || []).find(a => /^SHA256SUMS/i.test(a.name));
-    if (sums) {
-      try {
-        const t = await (await fetch(sums.browser_download_url)).text();
-        /* The line naming THIS file, not the first hash in the file.
-           SHA256SUMS.txt lists both editions now, so taking the first
-           64-hex run was a coin toss that could print the managed build's
-           hash under the open build's download button - a verification
-           step that then fails for everybody who follows it. */
-        let m = null;
-        if (exe) {
+      /* The hash: a SHA256SUMS asset if published, else the release notes.
+         Never guessed; the line naming THIS file, not the first hash. */
+      let sha = "";
+      const sums = rel.assets.find(a => /^SHA256SUMS/i.test(a.name));
+      if (sums) {
+        try {
+          const t = await (await fetch(sums.browser_download_url)).text();
           const esc = exe.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-          m = t.match(new RegExp("([0-9a-f]{64})[^\\n]*?" + esc, "i"));
-        }
-        if (!m) m = t.match(/\b([0-9a-f]{64})\b/i);
-        if (m) sha = m[1];
-      } catch (e) { /* fall through to the notes */ }
+          const m = t.match(new RegExp("([0-9a-f]{64})[^\\n]*?" + esc, "i"));
+          if (m) sha = m[1];
+        } catch (e) {}
+      }
+      if (!sha && rel.body) { const m = rel.body.match(/\b([0-9a-f]{64})\b/i); if (m) sha = m[1]; }
+      if (sha) { $("sha").textContent = sha.toLowerCase(); $("shaBlock").classList.remove("hide"); }
     }
-    if (!sha && rel.body) {
-      const m = rel.body.match(/\b([0-9a-f]{64})\b/i);
-      if (m) sha = m[1];
+
+    const apkRel = all.find(x => (x.assets || []).some(a => /\.apk$/i.test(a.name)));
+    if (apkRel) {
+      const apk = apkRel.assets.find(a => /\.apk$/i.test(a.name));
+      const b = $("dlAndroid");
+      b.href = apk.browser_download_url; b.classList.remove("off"); b.removeAttribute("aria-disabled");
+      b.textContent = "Download for Android";
+      $("heroMeta").textContent = "Windows 10 or 11 · macOS 12+ (beta) · Android 7+ (test build)";
+      const v = (apk.name.match(/(\d+\.\d+\.\d+)/) || [])[1];
+      $("metaAndroid").textContent = [v ? "Version " + v : null, "Android 7 or later", "arm64",
+        Math.round(apk.size / 1048576) + " MB"].filter(Boolean).join(" · ");
+      if (plat === "android") { $("heroBtn").href = apk.browser_download_url; $("heroLabel").textContent = "Download for Android"; }
+    } else if (plat === "android") {
+      $("heroLabel").textContent = "Get Green Vision";
     }
-    if (sha) { $("sha").textContent = sha.toLowerCase(); $("shaBlock").classList.remove("hide"); }
-  } catch (e) { /* the button already points at the release page */ }
+  } catch (e) { /* the buttons already point at the release pages */ }
 })();
 
-/* 1b. The macOS build. It is published by the build workflow into the
-      source repository, because a workflow's token only reaches its own
-      repo - so it is a second lookup, resolved the same way and just as
-      unable to go stale. */
+/* ---------- 1b. The macOS build lives in the source repository's releases. */
 (async () => {
   try {
     const r = await fetch("https://api.github.com/repos/RKTHEGOAT837/green-vision/releases",
@@ -356,18 +558,15 @@ const $ = id => document.getElementById(id);
     if (!r.ok) return;
     const rel = (await r.json()).find(x => /^mac-v/.test(x.tag_name || ""));
     if (!rel) return;
-    const pick = (re, id, label) => {
-      const a = (rel.assets || []).find(x => re.test(x.name));
-      if (!a) return;
-      $(id).href = a.browser_download_url;
-      $(id).textContent = label;
-    };
-    pick(/arm64/i, "dlMacArm",   "Download for Apple Silicon");
-  } catch (e) { /* the buttons already point at the releases page */ }
+    const a = (rel.assets || []).find(x => /arm64/i.test(x.name));
+    if (!a) return;
+    $("dlMacArm").href = a.browser_download_url;
+    if (plat === "mac") { $("heroBtn").href = a.browser_download_url; $("heroLabel").textContent = "Download for Mac"; }
+  } catch (e) {}
 })();
+if (plat === "mac") $("heroLabel").textContent = "Download for Mac";
 
-/* 2. The announcement, from the admin API. Entirely optional: everything
-      above is already correct without it. */
+/* ---------- 2. The announcement, from the admin API. Entirely optional. */
 (async () => {
   try {
     const c = new AbortController();
@@ -376,24 +575,153 @@ const $ = id => document.getElementById(id);
     clearTimeout(t);
     if (!r.ok) return;
     const n = await r.json();
-
     if ((n.message || n.title) && !n.killed) {
       $("nTitle").textContent = n.title || "What's new";
       $("nMsg").textContent = n.message || "";
       $("whatsnew").classList.remove("hide");
     }
     if (n.killed) {
-      $("dl").removeAttribute("href");
+      for (const id of ["dl", "heroBtn"]) {
+        const b = $(id); b.removeAttribute("href"); b.classList.add("off");
+      }
       $("dl").textContent = "Downloads are paused";
-      $("dl").style.background = "#94a3b8";
-      $("dl").style.cursor = "default";
+      $("heroLabel").textContent = "Downloads are paused";
       $("nTitle").textContent = n.title || "Temporarily unavailable";
-      $("nMsg").textContent = n.message ||
-        "This version has been withdrawn. Please check back shortly.";
+      $("nMsg").textContent = n.message || "This version has been withdrawn. Please check back shortly.";
       $("whatsnew").classList.remove("hide");
       $("shaBlock").classList.add("hide");
     }
-  } catch (e) { /* no announcement is a perfectly normal state */ }
+  } catch (e) {}
+})();
+
+/* ---------- screenshot viewer ---------- */
+const SHOTS = [
+  ["area", "Area", "Every figure with its source",
+   "<b>Area.</b> Click anywhere and the 100&nbsp;km² around it is measured: air quality, canopy, PM2.5, temperature and rainfall, each with its source. The point report on the right suggests species for that spot.",
+   "Khadia, Ahmedabad: air quality, canopy, PM2.5, temperature and rainfall for 100 square kilometres, with a point report", 1400, 845],
+  ["traffic", "Traffic", "Bottlenecks by the hour",
+   "<b>Traffic.</b> Bottlenecks across the same area, scored hour by hour for a weekday or a weekend, with the worst junctions listed.",
+   "A congestion score, a weekday and weekend time slider, a 24-hour chart and the worst junctions on the map", 1400, 845],
+  ["studio", "Studio", "Design, Cost, Review, History, Library",
+   "<b>Studio.</b> Mark a plot on the map or open the 3D Builder. Design, Cost, Review, History and Library are the row of views under the Studio tab.",
+   "The Studio tab with its row of views and a plot marked on the map", 1400, 845],
+  ["fieldkit", "Field kit", "Shown with demo data",
+   "<b>Field kit</b>, shown with the app's demo data: every demo device carries the <span class=\"sim\">SIMULATED</span> badge and its markers are dashed. Each figure names the sensor that measured it.",
+   "The Field kit tab with demo data: map layer buttons, a Field Node card badged SIMULATED, soil wetness markers with a legend", 1400, 845],
+  ["flash", "Flash firmware", "All five boards over USB",
+   "<b>Flash firmware.</b> Pick a board, plug it in by USB and press the button. Calibration and pairing stay on the board unless you choose to erase everything.",
+   "The Flash firmware page listing Hub, Field Node, Sapling Tag A, Sapling Tag B and Penetrometer firmware", 1240, 860],
+];
+(() => {
+  const gal = $("gal"), tabs = gal.querySelector(".gtabs"), stage = $("stageLink"), cap = $("gcap");
+  const DUR = 6500;
+  let i = 0, timer = null, seen = false;
+  SHOTS.forEach(([id, label, sub, , alt, w, h], k) => {
+    const im = new Image(w, h); im.alt = alt; im.loading = k ? "lazy" : "eager"; im.dataset.src = "img/" + id + ".webp";
+    if (!k) im.src = im.dataset.src;
+    stage.appendChild(im);
+    const b = document.createElement("button");
+    b.className = "gtab"; b.setAttribute("role", "tab"); b.style.setProperty("--dur", DUR + "ms");
+    b.innerHTML = label + "<small>" + sub + "</small><span class=\"bar2\"></span>";
+    b.onclick = () => { show(k); restart(); };
+    tabs.appendChild(b);
+  });
+  const imgs = [...stage.querySelectorAll("img")], btns = [...tabs.children];
+  function show(k) {
+    i = k;
+    imgs.forEach((im, j) => { if (j === k && !im.src) im.src = im.dataset.src; im.classList.toggle("on", j === k); });
+    btns.forEach((b, j) => {
+      b.classList.toggle("on", j === k); b.setAttribute("aria-selected", String(j === k));
+      const bar = b.querySelector(".bar2"); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
+    });
+    stage.href = imgs[k].dataset.src;
+    cap.innerHTML = SHOTS[k][3];
+    if (innerWidth < 900) btns[k].scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+  }
+  function restart() { clearInterval(timer); if (!reduce && seen) timer = setInterval(() => { if (!gal.classList.contains("paused")) show((i + 1) % SHOTS.length); }, DUR); }
+  gal.addEventListener("mouseenter", () => gal.classList.add("paused"));
+  gal.addEventListener("mouseleave", () => gal.classList.remove("paused"));
+  let x0 = null;
+  stage.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", e => {
+    if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { e.preventDefault(); show((i + (dx < 0 ? 1 : SHOTS.length - 1)) % SHOTS.length); restart(); }
+  });
+  new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; restart(); }), { threshold: .3 }).observe(gal);
+  show(0);
+})();
+
+/* ---------- scroll reveal + count-up ---------- */
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in"); io.unobserve(e.target);
+    e.target.querySelectorAll("[data-count]").forEach(countUp);
+  }), { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  function countUp(el) {
+    if (reduce) return;
+    const end = +el.dataset.count, dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || "", t0 = performance.now();
+    const step = t => { const p = Math.min(1, (t - t0) / 1400), v = end * (1 - Math.pow(1 - p, 3));
+      el.textContent = v.toFixed(dec) + suf; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+})();
+
+/* ---------- top bar, hero tilt, card spotlight ---------- */
+(() => {
+  const bar = $("bar"); const onS = () => bar.classList.toggle("solid", scrollY > 30);
+  addEventListener("scroll", onS, { passive: true }); onS();
+  const tilt = $("tilt");
+  if (!reduce && matchMedia("(hover:hover)").matches) {
+    addEventListener("mousemove", e => {
+      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      tilt.style.transform = `perspective(1100px) rotateY(${x * 8 - 4}deg) rotateX(${-y * 6 + 2}deg)`;
+    });
+  }
+  document.querySelectorAll(".card").forEach(c => c.addEventListener("pointermove", e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--x", (e.clientX - r.left) + "px"); c.style.setProperty("--y", (e.clientY - r.top) + "px");
+  }));
+})();
+
+/* ---------- hero sky: drifting seeds joined like a canopy network ---------- */
+(() => {
+  const cv = $("sky"), cx = cv.getContext("2d");
+  let W, H, D, pts = [], run = true;
+  function size() {
+    D = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * D; cv.height = H * D; cx.setTransform(D, 0, 0, D, 0, 0);
+    const n = Math.round(Math.min(90, W * H / 16000));
+    pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - .5) * .25, vy: -(.12 + Math.random() * .35), r: .8 + Math.random() * 1.8,
+      h: Math.random() < .7 ? "18,185,129" : Math.random() < .5 ? "31,200,180" : "59,142,240" }));
+  }
+  function frame() {
+    if (!run) return;
+    cx.clearRect(0, 0, W, H);
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+      if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
+    }
+    for (let a = 0; a < pts.length; a++) for (let b = a + 1; b < pts.length; b++) {
+      const dx = pts[a].x - pts[b].x, dy = pts[a].y - pts[b].y, d = dx * dx + dy * dy;
+      if (d < 13000) { cx.strokeStyle = `rgba(120,220,180,${.16 * (1 - d / 13000)})`; cx.lineWidth = 1;
+        cx.beginPath(); cx.moveTo(pts[a].x, pts[a].y); cx.lineTo(pts[b].x, pts[b].y); cx.stroke(); }
+    }
+    for (const p of pts) {
+      cx.fillStyle = `rgba(${p.h},.85)`; cx.shadowColor = `rgba(${p.h},.9)`; cx.shadowBlur = 8;
+      cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill();
+    }
+    cx.shadowBlur = 0;
+    requestAnimationFrame(frame);
+  }
+  size(); addEventListener("resize", size);
+  if (reduce) { run = true; frame(); run = false; return; }
+  new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !run) { run = true; frame(); } else if (!v) run = false; }).observe(cv);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) run = false; else if (!run) { run = true; frame(); } });
+  frame();
 })();
 </script>
 </body></html>
