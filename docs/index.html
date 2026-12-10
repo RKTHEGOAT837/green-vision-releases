@@ -279,7 +279,7 @@ footer a:hover{color:var(--ink)}
           <span id="heroLabel">Download for Windows</span></a>
         <a class="btn ghost" href="#inside">Take a look inside</a>
       </div>
-      <div class="meta" id="heroMeta">Windows 10 or 11 · macOS 12+ (beta) · Android app · iPhone coming soon</div>
+      <div class="meta" id="heroMeta">Windows 10 or 11 · macOS 12+ (beta) · Android (beta) · iPhone coming soon</div>
       <div class="notice hide" style="margin:22px 0 0" id="whatsnew"><b id="nTitle"></b><p id="nMsg"></p></div>
 
     </div>
@@ -354,14 +354,14 @@ footer a:hover{color:var(--ink)}
     <!-- Android -->
     <div class="plat panel reveal" style="transition-delay:.16s">
       <div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5l1.7-3a.4.4 0 00-.7-.4l-1.8 3A10.5 10.5 0 0012 8.2c-1.7 0-3.3.3-4.8.9l-1.8-3a.4.4 0 00-.7.4l1.7 3A9.6 9.6 0 002 17h20a9.6 9.6 0 00-4.4-7.5zM7 14.2a1 1 0 110-2 1 1 0 010 2zm10 0a1 1 0 110-2 1 1 0 010 2z"/></svg></div>
-      <h3>Android <span class="tag amber">TEST BUILD</span></h3>
+      <h3>Android <span class="tag">BETA</span></h3>
       <p>The phone app for the field kit: Hub and module status, readings with
       24-hour and 7-day trends, alerts and a map. Same account as the desktop
       app.</p>
       <a class="btn off" id="dlAndroid" aria-disabled="true">Coming soon</a>
       <div class="m" id="metaAndroid">Android 7 or later · 64-bit (arm64)</div>
       <details class="how"><summary>How to install</summary>
-        <p class="note">A test build installed outside the Play Store. Uninstall it
+        <p class="note">A beta installed outside the Play Store, signed with a test key. Uninstall it
         before you install the Play Store version.</p>
         <ol>
           <li>Download the <code>.apk</code> on your phone</li>
@@ -548,8 +548,8 @@ const plat = /android/i.test(navigator.userAgent) ? "android"
       const apk = apkRel.assets.find(a => /\.apk$/i.test(a.name));
       const b = $("dlAndroid");
       b.href = apk.browser_download_url; b.classList.remove("off"); b.removeAttribute("aria-disabled");
-      b.textContent = "Download for Android";
-      $("heroMeta").textContent = "Windows 10 or 11 · macOS 12+ (beta) · Android 7+ (test build) · iPhone coming soon";
+      b.textContent = "Download for Android (beta)";
+      $("heroMeta").textContent = "Windows 10 or 11 · macOS 12+ (beta) · Android 7+ (beta) · iPhone coming soon";
       const v = (apk.name.match(/(\d+\.\d+\.\d+)/) || [])[1];
       $("metaAndroid").textContent = [v ? "Version " + v : null, "Android 7 or later", "arm64",
         Math.round(apk.size / 1048576) + " MB"].filter(Boolean).join(" · ");
