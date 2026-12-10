@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Download Green Vision for Windows, macOS and Android</title>
+<title>Download Green Vision for Windows, macOS, Android and iPhone</title>
 <meta name="description" content="Green Vision: tree-planting prioritisation for Indian cities. Air quality, canopy, traffic, soil and cost on one map, with an on-device assistant and a field kit that measures the site itself.">
 <meta name="theme-color" content="#06110d">
 <link rel="icon" href="green-vision-mark-128.png">
@@ -149,8 +149,9 @@ section{padding:84px 0;position:relative}
 @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 
 /* download tiles */
-.plats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media(max-width:900px){.plats{grid-template-columns:1fr}}
+.plats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1120px){.plats{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.plats{grid-template-columns:1fr}}
 .plat{padding:26px 24px 22px;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
 .plat:hover{transform:translateY(-4px)}
 .plat .ico{width:44px;height:44px;display:grid;place-items:center;margin-bottom:14px;
@@ -160,7 +161,7 @@ section{padding:84px 0;position:relative}
 .tag{font-size:10px;font-weight:800;letter-spacing:.12em;padding:3px 7px;background:var(--g2);color:#fff}
 .tag.amber{background:#8a6d1f}
 .plat p{color:var(--soft);font-size:14px;margin:8px 0 16px;flex:1}
-.plat .btn{justify-content:center;width:100%;font-size:14.5px;padding:14px 20px}
+.plat .btn{justify-content:center;width:100%;font-size:14px;padding:14px 16px;white-space:nowrap}
 .plat .m{font-size:12px;color:var(--dim);text-align:center;margin:10px 0 4px;min-height:18px}
 details.how{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
 details.how summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--g1);list-style:none;display:flex;align-items:center;gap:8px}
@@ -278,7 +279,7 @@ footer a:hover{color:var(--ink)}
           <span id="heroLabel">Download for Windows</span></a>
         <a class="btn ghost" href="#inside">Take a look inside</a>
       </div>
-      <div class="meta" id="heroMeta">Windows 10 or 11 · macOS 12+ (beta) · Android app for the field kit: coming soon</div>
+      <div class="meta" id="heroMeta">Windows 10 or 11 · macOS 12+ (beta) · Android app · iPhone coming soon</div>
       <div class="notice hide" style="margin:22px 0 0" id="whatsnew"><b id="nTitle"></b><p id="nMsg"></p></div>
 
     </div>
@@ -333,8 +334,8 @@ footer a:hover{color:var(--ink)}
       <h3>macOS <span class="tag">BETA</span></h3>
       <p>The same app, the same engine, the same numbers. Built and tested
       separately, so new features can reach the Mac second.</p>
-      <a class="btn" id="dlMacArm" href="https://github.com/RKTHEGOAT837/green-vision/releases">Download for Apple Silicon</a>
-      <div class="m">M1, M2, M3 or M4 · macOS 12 or later</div>
+      <a class="btn" id="dlMacArm" href="https://github.com/RKTHEGOAT837/green-vision/releases">Download for Mac</a>
+      <div class="m">Apple Silicon (M1 to M4) · macOS 12 or later</div>
       <details class="how"><summary>How to install</summary>
         <ol>
           <li>Double-click the downloaded <code>.zip</code> to unpack it</li>
@@ -357,7 +358,7 @@ footer a:hover{color:var(--ink)}
       <p>The phone app for the field kit: Hub and module status, readings with
       24-hour and 7-day trends, alerts and a map. Same account as the desktop
       app.</p>
-      <a class="btn off" id="dlAndroid" aria-disabled="true">Android app: coming soon</a>
+      <a class="btn off" id="dlAndroid" aria-disabled="true">Coming soon</a>
       <div class="m" id="metaAndroid">Android 7 or later · 64-bit (arm64)</div>
       <details class="how"><summary>How to install</summary>
         <p class="note">A test build installed outside the Play Store. Uninstall it
@@ -370,6 +371,15 @@ footer a:hover{color:var(--ink)}
               the desktop</li>
         </ol>
       </details>
+    </div>
+    <!-- iOS -->
+    <div class="plat panel reveal" style="transition-delay:.24s">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></div>
+      <h3>iPhone <span class="tag amber">COMING SOON</span></h3>
+      <p>The same field-kit phone app for iPhone: Hub and module status,
+      readings and trends, alerts and a map. Not available yet.</p>
+      <a class="btn off" aria-disabled="true">Coming soon</a>
+      <div class="m">Use the desktop app or Android meanwhile</div>
     </div>
   </div>
 </div></section>
@@ -539,7 +549,7 @@ const plat = /android/i.test(navigator.userAgent) ? "android"
       const b = $("dlAndroid");
       b.href = apk.browser_download_url; b.classList.remove("off"); b.removeAttribute("aria-disabled");
       b.textContent = "Download for Android";
-      $("heroMeta").textContent = "Windows 10 or 11 · macOS 12+ (beta) · Android 7+ (test build)";
+      $("heroMeta").textContent = "Windows 10 or 11 · macOS 12+ (beta) · Android 7+ (test build) · iPhone coming soon";
       const v = (apk.name.match(/(\d+\.\d+\.\d+)/) || [])[1];
       $("metaAndroid").textContent = [v ? "Version " + v : null, "Android 7 or later", "arm64",
         Math.round(apk.size / 1048576) + " MB"].filter(Boolean).join(" · ");
