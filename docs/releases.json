@@ -1,0 +1,526 @@
+{
+ "note": "Fallback for index.html when the GitHub API is rate-limited. Refresh after every release: node scripts/save-releases.mjs",
+ "saved": "2026-12-11T11:13:53.892Z",
+ "releases": [
+  {
+   "tag_name": "android-v1.0.3",
+   "draft": false,
+   "prerelease": true,
+   "body": "07ba5b97a9d794bdf78d9a143a4281bc40a8495c421981086268ca95c06cc5fb",
+   "assets": [
+    {
+     "name": "GreenVision-1.0.3-phone.apk",
+     "size": 16543547,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/android-v1.0.3/GreenVision-1.0.3-phone.apk"
+    }
+   ]
+  },
+  {
+   "tag_name": "android-v1.0.2",
+   "draft": false,
+   "prerelease": true,
+   "body": "d72b869f4cc1091c34d09b77585aa8a55983173d8dcf178462834cf18859b449",
+   "assets": [
+    {
+     "name": "GreenVision-1.0.2-phone.apk",
+     "size": 16543235,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/android-v1.0.2/GreenVision-1.0.2-phone.apk"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.6.6",
+   "draft": false,
+   "prerelease": false,
+   "body": "9398072a86478f6b5c9628fd509a4f6780fef0c04b030b93ec8332bbf9efbc42",
+   "assets": [
+    {
+     "name": "GreenVision-1.6.6-x64.exe",
+     "size": 1665493561,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.6.6/GreenVision-1.6.6-x64.exe"
+    }
+   ]
+  },
+  {
+   "tag_name": "android-v1.0.1",
+   "draft": false,
+   "prerelease": true,
+   "body": "b12acb4516d6836e37bd527d785d8f8c90c437b016c9ee335a37d02747ba7adf",
+   "assets": [
+    {
+     "name": "GreenVision-1.0.1-phone.apk",
+     "size": 16521363,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/android-v1.0.1/GreenVision-1.0.1-phone.apk"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.6.5",
+   "draft": false,
+   "prerelease": false,
+   "body": "6f472743056774936ce70aadbbe28d181108a7495b380878bae835bb674ce61a",
+   "assets": [
+    {
+     "name": "GreenVision-1.6.5-x64.exe",
+     "size": 1665486463,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.6.5/GreenVision-1.6.5-x64.exe"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.6.4",
+   "draft": false,
+   "prerelease": false,
+   "body": "caf061c9464e62426bb54fc9296592c329fb2fdf8d2c2136203afb98fb937cbb",
+   "assets": [
+    {
+     "name": "GreenVision-1.6.4-x64.exe",
+     "size": 1665470044,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.6.4/GreenVision-1.6.4-x64.exe"
+    }
+   ]
+  },
+  {
+   "tag_name": "android-v1.0.0",
+   "draft": false,
+   "prerelease": true,
+   "body": "1e5d984229878ee73a0b7f245fc6e15cf0e5012c4e00ec732d16ba1afb7c48c9",
+   "assets": [
+    {
+     "name": "GreenVision-1.0.0-phone.apk",
+     "size": 16233391,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/android-v1.0.0/GreenVision-1.0.0-phone.apk"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.6.3",
+   "draft": false,
+   "prerelease": false,
+   "body": "3cf39eb66dd71cea1dfca046ea6ecb3a8f10413190a9461df5ba6ff4cd231dfb",
+   "assets": [
+    {
+     "name": "GreenVision-1.6.3-x64.exe",
+     "size": 1665449475,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.6.3/GreenVision-1.6.3-x64.exe"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.6.2",
+   "draft": false,
+   "prerelease": false,
+   "body": "cf8a515f0ed19c00d6465d138e4dc71537ee34b47b51d05bf50443964319df29",
+   "assets": [
+    {
+     "name": "GreenVision-1.6.2-x64.exe",
+     "size": 1662706688,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.6.2/GreenVision-1.6.2-x64.exe"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.6.1",
+   "draft": false,
+   "prerelease": false,
+   "body": "",
+   "assets": [
+    {
+     "name": "GreenVision-1.6.1-x64.exe",
+     "size": 1395387306,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.6.1/GreenVision-1.6.1-x64.exe"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.6.0",
+   "draft": false,
+   "prerelease": false,
+   "body": "",
+   "assets": [
+    {
+     "name": "GreenVision-1.6.0-x64.exe",
+     "size": 1395380991,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.6.0/GreenVision-1.6.0-x64.exe"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.5.0",
+   "draft": false,
+   "prerelease": false,
+   "body": "bb5aa5b7d6aee8203848a01dcf5a6053eae60d98bf7876adc1fed79fcb61cb75",
+   "assets": [
+    {
+     "name": "GreenVision-1.5.0-x64.exe",
+     "size": 1395319803,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.5.0/GreenVision-1.5.0-x64.exe"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.4.1",
+   "draft": false,
+   "prerelease": false,
+   "body": "",
+   "assets": [
+    {
+     "name": "GreenVision-1.4.1-x64.exe",
+     "size": 1395170075,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.4.1/GreenVision-1.4.1-x64.exe"
+    },
+    {
+     "name": "GreenVision-Managed-1.4.1-x64.exe",
+     "size": 1395170348,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.4.1/GreenVision-Managed-1.4.1-x64.exe"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.4.0",
+   "draft": false,
+   "prerelease": false,
+   "body": "",
+   "assets": [
+    {
+     "name": "GreenVision-1.4.0-x64.exe",
+     "size": 1395164474,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.4.0/GreenVision-1.4.0-x64.exe"
+    },
+    {
+     "name": "GreenVision-Managed-1.4.0-x64.exe",
+     "size": 1395164610,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.4.0/GreenVision-Managed-1.4.0-x64.exe"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.3.1",
+   "draft": false,
+   "prerelease": false,
+   "body": "9916c3cd0238f4d8a8b230ec5fcd8c462f8652e23fc708a1f598032d12a06333",
+   "assets": [
+    {
+     "name": "GreenVision-1.3.1-x64.exe",
+     "size": 1394105747,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.3.1/GreenVision-1.3.1-x64.exe"
+    },
+    {
+     "name": "GreenVision-Managed-1.3.1-x64.exe",
+     "size": 1394105769,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.3.1/GreenVision-Managed-1.3.1-x64.exe"
+    },
+    {
+     "name": "SHA256SUMS.txt",
+     "size": 194,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.3.1/SHA256SUMS.txt"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.3.0",
+   "draft": false,
+   "prerelease": false,
+   "body": "9b178dafca5e78387a515d2d758370943146531693cd204a86d3db1236b4b9d0",
+   "assets": [
+    {
+     "name": "GreenVision-1.3.0-x64.exe",
+     "size": 1282870133,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.3.0/GreenVision-1.3.0-x64.exe"
+    },
+    {
+     "name": "GreenVision-Managed-1.3.0-x64.exe",
+     "size": 1282870317,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.3.0/GreenVision-Managed-1.3.0-x64.exe"
+    },
+    {
+     "name": "SHA256SUMS.txt",
+     "size": 192,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.3.0/SHA256SUMS.txt"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.2.3",
+   "draft": false,
+   "prerelease": false,
+   "body": "2abc5cac0c0310f3a0c63d08b6ddf101d6a90e123f94b24079e871e5b32f5e31",
+   "assets": [
+    {
+     "name": "GreenVision-1.2.3-x64.exe",
+     "size": 228564449,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.2.3/GreenVision-1.2.3-x64.exe"
+    },
+    {
+     "name": "GreenVision-Managed-1.2.3-x64.exe",
+     "size": 228564627,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.2.3/GreenVision-Managed-1.2.3-x64.exe"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.2.2",
+   "draft": false,
+   "prerelease": false,
+   "body": "a8896e5dc83f4de5574ac137c3872094f28627ec60f767cd1b6ca2b008117b36",
+   "assets": [
+    {
+     "name": "GreenVision-1.2.2-x64.exe",
+     "size": 227285200,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.2.2/GreenVision-1.2.2-x64.exe"
+    },
+    {
+     "name": "GreenVision-Managed-1.2.2-x64.exe",
+     "size": 227285388,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.2.2/GreenVision-Managed-1.2.2-x64.exe"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.2.1",
+   "draft": false,
+   "prerelease": false,
+   "body": "a706cd0c2bb9ffad27621135401108ae8ebf05cf9a2463957550aaddc45c1898",
+   "assets": [
+    {
+     "name": "GreenVision-1.2.1-x64.exe",
+     "size": 227283131,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.2.1/GreenVision-1.2.1-x64.exe"
+    },
+    {
+     "name": "GreenVision-Managed-1.2.1-x64.exe",
+     "size": 227283270,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.2.1/GreenVision-Managed-1.2.1-x64.exe"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.2.0",
+   "draft": false,
+   "prerelease": false,
+   "body": "4c89766aaac209411e517067fe31f62662c19f11b5aaf771f7d6cddfe4c23f5a",
+   "assets": [
+    {
+     "name": "GreenVision-1.2.0-x64.exe",
+     "size": 227280957,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.2.0/GreenVision-1.2.0-x64.exe"
+    },
+    {
+     "name": "GreenVision-Managed-1.2.0-x64.exe",
+     "size": 227281121,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.2.0/GreenVision-Managed-1.2.0-x64.exe"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.1.5",
+   "draft": false,
+   "prerelease": false,
+   "body": "592251660dffaa538d2f7e5afed87e2955db06b5cb01bd722e7dc7a2c1ba2f56",
+   "assets": [
+    {
+     "name": "GreenVision-1.1.5-x64.exe",
+     "size": 187038095,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.1.5/GreenVision-1.1.5-x64.exe"
+    },
+    {
+     "name": "GreenVision-Managed-1.1.5-x64.exe",
+     "size": 187038257,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.1.5/GreenVision-Managed-1.1.5-x64.exe"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.1.4",
+   "draft": false,
+   "prerelease": false,
+   "body": "",
+   "assets": [
+    {
+     "name": "GreenVision-1.1.4-x64.exe",
+     "size": 187034752,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.1.4/GreenVision-1.1.4-x64.exe"
+    },
+    {
+     "name": "GreenVision-Managed-1.1.4-x64.exe",
+     "size": 187034780,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.1.4/GreenVision-Managed-1.1.4-x64.exe"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.1.3",
+   "draft": false,
+   "prerelease": false,
+   "body": "",
+   "assets": [
+    {
+     "name": "GreenVision-1.1.3-x64.exe",
+     "size": 186808748,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.1.3/GreenVision-1.1.3-x64.exe"
+    },
+    {
+     "name": "GreenVision-Managed-1.1.3-x64.exe",
+     "size": 186808796,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.1.3/GreenVision-Managed-1.1.3-x64.exe"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.1.2",
+   "draft": false,
+   "prerelease": false,
+   "body": "",
+   "assets": [
+    {
+     "name": "GreenVision-1.1.2-x64.exe",
+     "size": 186808751,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.1.2/GreenVision-1.1.2-x64.exe"
+    },
+    {
+     "name": "GreenVision-Managed-1.1.2-x64.exe",
+     "size": 186808871,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.1.2/GreenVision-Managed-1.1.2-x64.exe"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.1.1",
+   "draft": false,
+   "prerelease": false,
+   "body": "2f15071d71598753db23b863bbf7b9cb238b27efc5e74948b950e94b50cf1e66",
+   "assets": [
+    {
+     "name": "GreenVision-1.1.1-x64.exe",
+     "size": 186808757,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.1.1/GreenVision-1.1.1-x64.exe"
+    },
+    {
+     "name": "GreenVision-Managed-1.1.1-x64.exe",
+     "size": 186808806,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.1.1/GreenVision-Managed-1.1.1-x64.exe"
+    },
+    {
+     "name": "SHA256SUMS.txt",
+     "size": 192,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.1.1/SHA256SUMS.txt"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.1.0",
+   "draft": false,
+   "prerelease": false,
+   "body": "e2672ab41ff04c5e3e753a7139f1754a347833d9bfa909eae0ed3b8326e04720",
+   "assets": [
+    {
+     "name": "GreenVision-1.1.0-x64.exe",
+     "size": 186781103,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.1.0/GreenVision-1.1.0-x64.exe"
+    },
+    {
+     "name": "GreenVision-Managed-1.1.0-x64.exe",
+     "size": 186781264,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.1.0/GreenVision-Managed-1.1.0-x64.exe"
+    },
+    {
+     "name": "SHA256SUMS.txt",
+     "size": 192,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.1.0/SHA256SUMS.txt"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.0.9",
+   "draft": false,
+   "prerelease": false,
+   "body": "1af6241e2913028700aaf5f39e41f0674e92c747f6f413cb14cd40f64a278559",
+   "assets": [
+    {
+     "name": "GreenVision-1.0.9-x64.exe",
+     "size": 186778809,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.0.9/GreenVision-1.0.9-x64.exe"
+    },
+    {
+     "name": "GreenVision-Managed-1.0.9-x64.exe",
+     "size": 186778913,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.0.9/GreenVision-Managed-1.0.9-x64.exe"
+    },
+    {
+     "name": "SHA256SUMS.txt",
+     "size": 192,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.0.9/SHA256SUMS.txt"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.0.7",
+   "draft": false,
+   "prerelease": false,
+   "body": "9eae2db7bad85592b52feec37c26d2a98fe55799bc2c4aaad423ad1da62c2a98",
+   "assets": [
+    {
+     "name": "GreenVision-1.0.7-x64.exe",
+     "size": 186762054,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.0.7/GreenVision-1.0.7-x64.exe"
+    },
+    {
+     "name": "GreenVision-Managed-1.0.7-x64.exe",
+     "size": 186762154,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.0.7/GreenVision-Managed-1.0.7-x64.exe"
+    },
+    {
+     "name": "SHA256SUMS.txt",
+     "size": 192,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.0.7/SHA256SUMS.txt"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.0.6",
+   "draft": false,
+   "prerelease": false,
+   "body": "dd005862b83586ef1de2db512ae3c5c108e9b063a65338d0ba40f28a51e7a018",
+   "assets": [
+    {
+     "name": "GreenVision-1.0.6-x64.exe",
+     "size": 186761378,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.0.6/GreenVision-1.0.6-x64.exe"
+    },
+    {
+     "name": "GreenVision-Managed-1.0.6-x64.exe",
+     "size": 186761474,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.0.6/GreenVision-Managed-1.0.6-x64.exe"
+    },
+    {
+     "name": "SHA256SUMS.txt",
+     "size": 192,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.0.6/SHA256SUMS.txt"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.0.4",
+   "draft": false,
+   "prerelease": false,
+   "body": "a60a5eacdb20df82bcedc69661f46a9ea61f8060ff6016117f8ab45c61b206b1",
+   "assets": [
+    {
+     "name": "GreenVision-1.0.4-x64.exe",
+     "size": 186756391,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.0.4/GreenVision-1.0.4-x64.exe"
+    },
+    {
+     "name": "GreenVision-Managed-1.0.4-x64.exe",
+     "size": 186756566,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.0.4/GreenVision-Managed-1.0.4-x64.exe"
+    },
+    {
+     "name": "SHA256SUMS.txt",
+     "size": 192,
+     "browser_download_url": "https://github.com/RKTHEGOAT837/green-vision-releases/releases/download/v1.0.4/SHA256SUMS.txt"
+    }
+   ]
+  }
+ ]
+}

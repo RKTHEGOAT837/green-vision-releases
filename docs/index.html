@@ -364,7 +364,7 @@ footer a:hover{color:var(--ink)}
       <p>The phone app for the field kit: Hub and module status, readings with
       24-hour and 7-day trends, alerts and a map. Same account as the desktop
       app.</p>
-      <a class="btn off" id="dlAndroid" aria-disabled="true">Coming soon</a>
+      <a class="btn" id="dlAndroid" href="https://github.com/RKTHEGOAT837/green-vision-releases/releases">Android downloads</a>
       <div class="m" id="metaAndroid">Android 7 or later · 64-bit (arm64)</div>
       <div class="m" style="margin-top:0"><a href="terms.html" style="color:var(--soft)">Terms of Use</a> · <a href="privacy.html" style="color:var(--soft)">Privacy Notice</a></div>
       <details class="how"><summary>How to install</summary>
@@ -541,10 +541,22 @@ const plat = /android/i.test(navigator.userAgent) ? "android"
 
 (async () => {
   try {
-    const r = await fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=30",
-                          { headers: { Accept: "application/vnd.github+json" } });
-    if (!r.ok) return;
-    const all = (await r.json()).filter(x => !x.draft);
+    /* GitHub allows 60 unsigned API calls an hour per connection (a school
+       or office network shares them). When they run out, or the API is down,
+       use releases.json: a copy of the same list, saved at each release by
+       node scripts/save-releases.mjs, so the buttons keep working. */
+    let list = null;
+    try {
+      const r = await fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=30",
+                            { headers: { Accept: "application/vnd.github+json" } });
+      if (r.ok) list = await r.json();
+    } catch (e) {}
+    if (!Array.isArray(list)) {
+      const s = await fetch("releases.json", { cache: "no-cache" });
+      if (!s.ok) return;
+      list = (await s.json()).releases;
+    }
+    const all = list.filter(x => !x.draft);
 
     /* The OPEN edition, explicitly: the managed build is invite-only and
        unusable without an account, so it is never offered here. */
