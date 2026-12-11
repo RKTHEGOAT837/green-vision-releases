@@ -1,0 +1,6 @@
+{
+ "note": "Lowest phone-app versions still allowed to run. An installed app below its minimum shows a full-screen Update required screen (Android: links to the download page; web app: reloads). Raise min_android only after that APK is published.",
+ "min_android": "1.0.3",
+ "min_ios": "1.0.3",
+ "min_web": "1.0.3"
+}

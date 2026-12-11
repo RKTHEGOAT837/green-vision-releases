@@ -79,7 +79,7 @@
 <link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/green-vision-releases/ios/splash/splash-1488x2266-dark.png">
 <style>html,body{background:#f4f8f6;overscroll-behavior:none}@media (prefers-color-scheme:dark){html,body{background:#0a1411}}
 *{-webkit-tap-highlight-color:transparent}</style>
-<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/green-vision-releases/ios/sw.js",{scope:"/green-vision-releases/ios/"}).catch(function(){})})}</script>
+<script>if("serviceWorker" in navigator){var gvHad=!!navigator.serviceWorker.controller,gvDone=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(gvHad&&!gvDone){gvDone=true;location.reload()}gvHad=true});addEventListener("load",function(){navigator.serviceWorker.register("/green-vision-releases/ios/sw.js",{scope:"/green-vision-releases/ios/",updateViaCache:"none"}).then(function(r){r.update();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")r.update()})}).catch(function(){})})}</script>
 </head>
 
   <body>
@@ -87,6 +87,6 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/green-vision-releases/ios/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js" defer></script><script src="/green-vision-releases/ios/_expo/static/js/web/__common-beb8f5b2655c9ba880a3750a226051e1.js" defer></script><script src="/green-vision-releases/ios/_expo/static/js/web/entry-8cac074454b4b4898272df5500f5e3a5.js" defer></script>
+  <script src="/green-vision-releases/ios/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js" defer></script><script src="/green-vision-releases/ios/_expo/static/js/web/__common-67591736445b4587b0c34f3ccc76fd17.js" defer></script><script src="/green-vision-releases/ios/_expo/static/js/web/entry-73e24cd0b407270c42fab09269ad60c4.js" defer></script>
 </body>
 </html>
