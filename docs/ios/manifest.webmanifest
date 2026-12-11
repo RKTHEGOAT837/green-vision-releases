@@ -1,0 +1,30 @@
+{
+  "name": "Green Vision",
+  "short_name": "Green Vision",
+  "id": "/green-vision-releases/ios/",
+  "start_url": "/green-vision-releases/ios/",
+  "scope": "/green-vision-releases/ios/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f8f6",
+  "theme_color": "#0e9f6e",
+  "description": "Your Green Vision field kit: readings, trends, alerts and map.",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
