@@ -280,7 +280,7 @@ footer a:hover{color:var(--ink)}
           <span id="heroLabel">Download for Windows</span></a>
         <a class="btn ghost" href="#inside">Take a look inside</a>
       </div>
-      <div class="meta" id="heroMeta">Windows 10 or 11 · macOS 12+ (beta) · Android (beta) · iPhone coming soon</div>
+      <div class="meta" id="heroMeta">Windows 10 or 11 · macOS 12+ (beta) · Android (beta) · iPhone (beta)</div>
       <div class="notice hide" style="margin:22px 0 0" id="whatsnew"><b id="nTitle"></b><p id="nMsg"></p></div>
 
     </div>
@@ -353,7 +353,7 @@ footer a:hover{color:var(--ink)}
     </div>
 
     <!-- Android -->
-    <div class="plat panel reveal" style="transition-delay:.16s">
+    <div class="plat panel reveal" id="android" style="transition-delay:.16s">
       <div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5l1.7-3a.4.4 0 00-.7-.4l-1.8 3A10.5 10.5 0 0012 8.2c-1.7 0-3.3.3-4.8.9l-1.8-3a.4.4 0 00-.7.4l1.7 3A9.6 9.6 0 002 17h20a9.6 9.6 0 00-4.4-7.5zM7 14.2a1 1 0 110-2 1 1 0 010 2zm10 0a1 1 0 110-2 1 1 0 010 2z"/></svg></div>
       <h3>Android <span class="tag">BETA</span></h3>
       <p>The phone app for the field kit: Hub and module status, readings with
@@ -376,13 +376,23 @@ footer a:hover{color:var(--ink)}
       </details>
     </div>
     <!-- iOS -->
-    <div class="plat panel reveal" style="transition-delay:.24s">
+    <div class="plat panel reveal" id="iphone" style="transition-delay:.24s">
       <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></div>
-      <h3>iPhone <span class="tag amber">COMING SOON</span></h3>
-      <p>The same field-kit phone app for iPhone: Hub and module status,
-      readings and trends, alerts and a map. Not available yet.</p>
-      <a class="btn off" aria-disabled="true">Coming soon</a>
-      <div class="m">Use the desktop app or Android meanwhile</div>
+      <h3>iPhone <span class="tag">BETA</span></h3>
+      <p>The same field-kit phone app for iPhone, as a Home Screen web app:
+      Hub and module status, readings and trends, alerts and a map. Same
+      account as the desktop app.</p>
+      <a class="btn" id="dlIos" href="ios/">Open the iPhone app (beta)</a>
+      <div class="m">Open in Safari → Share → Add to Home Screen</div>
+      <div class="m" style="margin-top:0"><a href="terms.html" style="color:var(--soft)">Terms of Use and Privacy Policy</a></div>
+      <details class="how"><summary>How to install</summary>
+        <ol>
+          <li>Open <a href="ios/">this link</a> on your iPhone in <b>Safari</b></li>
+          <li>Tap <b>Share</b>, then <b>Add to Home Screen</b></li>
+          <li>Open Green Vision from your Home Screen and sign in with the
+              same account you use on the desktop</li>
+        </ol>
+      </details>
     </div>
   </div>
 </div></section>
@@ -508,6 +518,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
    Windows button: Windows uses the newest published release that has the
    open-edition .exe; Android uses the newest release that has an .apk. */
 const plat = /android/i.test(navigator.userAgent) ? "android"
+           : (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) ? "ios"
            : /Mac/i.test(navigator.platform || navigator.userAgent) ? "mac" : "win";
 
 (async () => {
@@ -552,7 +563,7 @@ const plat = /android/i.test(navigator.userAgent) ? "android"
       const b = $("dlAndroid");
       b.href = apk.browser_download_url; b.classList.remove("off"); b.removeAttribute("aria-disabled");
       b.textContent = "Download for Android (beta)";
-      $("heroMeta").textContent = "Windows 10 or 11 · macOS 12+ (beta) · Android 7+ (beta) · iPhone coming soon";
+      $("heroMeta").textContent = "Windows 10 or 11 · macOS 12+ (beta) · Android 7+ (beta) · iPhone (beta)";
       const v = (apk.name.match(/(\d+\.\d+\.\d+)/) || [])[1];
       $("metaAndroid").textContent = [v ? "Version " + v : null, "Android 7 or later", "arm64",
         Math.round(apk.size / 1048576) + " MB"].filter(Boolean).join(" · ");
@@ -578,6 +589,7 @@ const plat = /android/i.test(navigator.userAgent) ? "android"
   } catch (e) {}
 })();
 if (plat === "mac") $("heroLabel").textContent = "Download for Mac";
+if (plat === "ios") { $("heroBtn").href = "ios/"; $("heroLabel").textContent = "Open the iPhone app (beta)"; }
 
 /* ---------- 2. The announcement, from the admin API. Entirely optional. */
 (async () => {
