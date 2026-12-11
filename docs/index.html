@@ -251,6 +251,11 @@ footer a:hover{color:var(--ink)}
 .swipe{display:none;font-size:11px;letter-spacing:.2em;font-weight:800;color:var(--dim);margin:-14px 0 14px}
 @media(max-width:560px){section{padding:64px 0}.wrap{padding:0 18px}.hero{padding-top:88px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+.wired{margin-top:34px}
+.wired .vid{position:relative;aspect-ratio:16/9;background:#0c1512;border:1px solid rgba(120,220,180,.28);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.wired video{display:block;width:100%;height:100%;object-fit:contain;background:#0c1512}
+.wired .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.wired .chips span{font-size:12px;font-weight:700;color:var(--soft);background:rgba(120,220,180,.08);padding:6px 10px}
 </style></head><body>
 
 <header class="bar" id="bar"><div class="wrap">
@@ -488,6 +493,19 @@ footer a:hover{color:var(--ink)}
   <div class="ph reveal" style="transition-delay:.1s">
     <img src="shop/img/kit_1.jpg" loading="lazy" alt="The Green Vision field kit in its open carry case: Hub, Field Node, two Sapling Tags and the Penetrometer">
   </div>
+</div>
+<div class="wrap wired reveal" id="wiring">
+  <div class="eyebrow">Circuit guide</div>
+  <h2 style="font-size:clamp(24px,3vw,34px);margin:8px 0 6px;letter-spacing:-.02em">How the kit is wired</h2>
+  <p style="color:var(--soft);margin:0 0 16px">Every module's circuit, step by step: the board, each part and each wire. 3 min 45 s, no sound.</p>
+  <div class="vid">
+    <video controls preload="none" playsinline poster="video/field-kit-circuits-poster.jpg"
+           aria-label="Green Vision field kit circuit guide: wiring of the Hub, Field Node, Sapling Tags A and B, and the Penetrometer">
+      <source src="video/field-kit-circuits-720p.mp4" type="video/mp4" media="(max-width: 900px)">
+      <source src="video/field-kit-circuits-1080p.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="chips"><span>01 Hub</span><span>02 Field Node</span><span>03 Sapling Tag A</span><span>04 Sapling Tag B</span><span>05 Penetrometer</span></div>
 </div></section>
 
 <!-- ================= REVIEWS ================= -->
