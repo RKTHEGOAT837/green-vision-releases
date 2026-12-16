@@ -373,13 +373,16 @@ $("kMake").onclick = async () => {
   } catch (e) { $("kState").textContent = "Failed — " + e.message; }
   finally { $("kMake").disabled = false; }
 };
+const GV_MARK = `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#fff"/>
+  <path d="M24 9C17 11 13 17 13 24c0 7 7 12.5 11 16c4-3.5 11-9 11-16 0-7-4-13-11-15z" fill="#0e9f6e"/>
+  <path d="M24 15v18M24 20l-5-3M24 24l5-3M24 28l-5-3" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`;
 function renderSheet(codes) {
-  $("sheet").innerHTML = codes.map(c => `<div class="kc">
-      <div class="hd"><b>Green Vision field kit</b><span class="mono">${esc(c.kit)}</span></div>
-      <div class="cd">${esc(c.code)}</div>
-      ${Code128.svg(c.code, 50)}
-      <div class="ft">Activation code. In Green Vision, sign in, open <b>Field kit</b>, choose <b>Activate</b> and type
-        this code. It works once: the first account to use it owns the kit. Keep this card.</div></div>`).join("");
+  $("sheet").innerHTML = codes.map(c => `<div class="kc"><div class="st">
+      <div class="bar">${GV_MARK}<div class="bn"><b>Green Vision</b><span>Field kit access code</span></div>
+        <div class="kid">${esc(c.kit)}</div></div>
+      <div class="bd"><div class="lb">Activation code</div><div class="cd">${esc(c.code)}</div>${Code128.svg(c.code, 50)}</div>
+      <div class="ft"><span>Green Vision app &rsaquo; <b>Field kit</b> &rsaquo; <b>Activate</b>, then enter this code.</span>
+        <span class="one">One account only</span></div></div></div>`).join("");
   $("sheetWrap").classList.remove("hide");
 }
 $("kPrint").onclick = () => window.print();
